@@ -23,6 +23,7 @@ import { TeamSection } from './components/TeamSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import {
   fetchPublicCms,
+  getInitialPublishedContent,
   subscribeCampaigns,
   subscribeClients,
   subscribeMindMapNodes,
@@ -34,10 +35,7 @@ import {
 } from './lib/cmsService';
 import {
   buildWhatsAppUrl,
-  DEFAULT_CLIENT_SLOTS,
   DEFAULT_MIND_MAP_NODES,
-  DEFAULT_SITE_SETTINGS,
-  DEFAULT_TEAM_INFO,
   sanitizeUrl,
 } from './lib/defaults';
 import type {
@@ -52,17 +50,27 @@ import type {
 } from './types/cms';
 
 function DigitalGoatApp() {
-  // Public published content hydrated from server API + Firestore read subscriptions
-  const [campaigns, setCampaigns] = useState<Campaign[]>([]);
-  const [clients, setClients] = useState<ClientSlot[]>(DEFAULT_CLIENT_SLOTS);
-  const [videos, setVideos] = useState<PortfolioVideo[]>([]);
-  const [creatives, setCreatives] = useState<PortfolioCreative[]>([]);
-  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
+  const initialContent = useMemo(() => getInitialPublishedContent(), []);
+
+  // Public published content hydrated from bundled snapshot + live Firestore read subscriptions
+  const [campaigns, setCampaigns] = useState<Campaign[]>(
+    initialContent.campaigns,
+  );
+  const [clients, setClients] = useState<ClientSlot[]>(initialContent.clients);
+  const [videos, setVideos] = useState<PortfolioVideo[]>(initialContent.videos);
+  const [creatives, setCreatives] = useState<PortfolioCreative[]>(
+    initialContent.creatives,
+  );
+  const [testimonials, setTestimonials] = useState<Testimonial[]>(
+    initialContent.testimonials,
+  );
   const [mindMapNodes, setMindMapNodes] = useState<MindMapNode[]>(
     DEFAULT_MIND_MAP_NODES,
   );
-  const [teamInfo, setTeamInfo] = useState<TeamInfo>(DEFAULT_TEAM_INFO);
-  const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SITE_SETTINGS);
+  const [teamInfo, setTeamInfo] = useState<TeamInfo>(initialContent.teamInfo);
+  const [settings, setSettings] = useState<SiteSettings>(
+    initialContent.settings,
+  );
 
   // Interactive modals & lightboxes
   const [activeModal, setActiveModal] = useState<ActiveModalType>(null);
@@ -75,17 +83,21 @@ function DigitalGoatApp() {
     const syncFromServer = async () => {
       try {
         const snap = await fetchPublicCms();
-        if (!active) return;
-        setCampaigns(snap.campaigns);
-        setClients(snap.clients);
-        setVideos(snap.portfolioVideos);
-        setCreatives(snap.portfolioCreatives);
-        setTestimonials(snap.testimonials);
+        if (!active || !snap) return;
+        if (snap.campaigns.length > 0) setCampaigns(snap.campaigns);
+        if (snap.clients.some((c) => c.clientName || c.logoUrl)) {
+          setClients(snap.clients);
+        }
+        if (snap.portfolioVideos.length > 0) setVideos(snap.portfolioVideos);
+        if (snap.portfolioCreatives.length > 0) {
+          setCreatives(snap.portfolioCreatives);
+        }
+        if (snap.testimonials.length > 0) setTestimonials(snap.testimonials);
         if (snap.mindMapNodes.length > 0) setMindMapNodes(snap.mindMapNodes);
         if (snap.teamInfo) setTeamInfo(snap.teamInfo);
         if (snap.siteSettings) setSettings(snap.siteSettings);
       } catch {
-        // Fallback to defaults/Firestore if API temporarily unavailable
+        // Bundled static snapshot and live Firestore remain active
       }
     };
 

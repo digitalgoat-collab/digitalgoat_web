@@ -1,0 +1,542 @@
+{
+  "campaigns": [
+    {
+      "id": "camp_1796299000483_72b5f11595de",
+      "projectName": "Magnum",
+      "totalSpent": "Rs.1.75 Lakhs",
+      "isDemo": false,
+      "bookings": "4",
+      "totalLeads": "267",
+      "dealValue": "Rs.2.65 Cr",
+      "orderIndex": 0,
+      "clientName": "M/s. Annai Homes Pvt Ltd",
+      "city": "Chennai, Sithlapakkam",
+      "siteVisits": "45"
+    },
+    {
+      "id": "camp_1796299191356_dfe1eb39",
+      "projectName": "King City",
+      "dealValue": "₹ 1.26 Cr",
+      "clientName": "M/s. Vinayagam Promotors",
+      "orderIndex": 1,
+      "totalLeads": "369",
+      "totalSpent": "₹ 1.33 Lakhs",
+      "siteVisits": "61",
+      "bookings": "12",
+      "city": "Nagapattinam",
+      "isDemo": false
+    },
+    {
+      "id": "camp_1796487307718_0024dd78",
+      "totalSpent": "₹ 1.35 Lakhs",
+      "totalLeads": "217",
+      "isDemo": false,
+      "clientName": "M/s. BGR Devlopers",
+      "orderIndex": 1,
+      "city": "Chennai",
+      "projectName": "Magnum",
+      "dealValue": "₹ 2.64 Cr",
+      "bookings": "4",
+      "siteVisits": "37"
+    },
+    {
+      "id": "camp_1796487197583_80a66d40",
+      "dealValue": "₹ 81.45 Lakhs",
+      "isDemo": false,
+      "siteVisits": "39",
+      "city": "Chennai",
+      "projectName": "Karunya Garden",
+      "totalLeads": "163",
+      "totalSpent": "₹ 0.89 Lakhs",
+      "clientName": "M/s. Jeliz builders",
+      "bookings": "7",
+      "orderIndex": 2
+    },
+    {
+      "id": "camp_1796487412361_75172df4",
+      "dealValue": "₹ 89.64 Lakhs",
+      "bookings": "8",
+      "city": "Trichy",
+      "siteVisits": "27",
+      "totalSpent": "₹ 1.13 Lakhs",
+      "isDemo": false,
+      "projectName": "Growth City (Phase - II )",
+      "totalLeads": "143",
+      "clientName": "M/s. JAI Builders",
+      "orderIndex": 2
+    },
+    {
+      "id": "camp_1796487564504_d6eb36e0",
+      "dealValue": "₹ 97.64 Lakhs",
+      "projectName": "DRA Trinity",
+      "siteVisits": "48",
+      "totalLeads": "318",
+      "totalSpent": "₹ 2.13 Lakhs",
+      "bookings": "12",
+      "isDemo": false,
+      "city": "Coimbatore",
+      "clientName": "DRA Homes",
+      "orderIndex": 3
+    },
+    {
+      "id": "camp_1796487729207_73eed1e3",
+      "totalLeads": "211",
+      "dealValue": "₹ 65.43 Lakhs",
+      "totalSpent": "₹ 1.87 Lakhs",
+      "isDemo": false,
+      "city": "Dharmapuri",
+      "clientName": "KG Builders",
+      "orderIndex": 5,
+      "projectName": "Growth City",
+      "siteVisits": "17",
+      "bookings": "6"
+    },
+    {
+      "id": "camp_1796487645782_336a82b1",
+      "isDemo": false,
+      "siteVisits": "31",
+      "city": "Chennai",
+      "orderIndex": 6,
+      "clientName": "Jones Foundations",
+      "bookings": "9",
+      "projectName": "Jones Cassia",
+      "totalSpent": "₹ 1.94 Lakhs",
+      "totalLeads": "117",
+      "dealValue": "₹ 1.04 Cr"
+    },
+    {
+      "id": "camp_1796490398443_fa246686",
+      "projectName": "Radiance Mandarin",
+      "totalSpent": "₹ 1.47 Lakhs",
+      "totalLeads": "167",
+      "isDemo": false,
+      "dealValue": "₹ 64.82 Lakhs",
+      "bookings": "6",
+      "orderIndex": 6,
+      "clientName": "Radiance Realty",
+      "city": "Madurai",
+      "siteVisits": "18"
+    },
+    {
+      "id": "camp_1796490475581_02cd845f",
+      "bookings": "6",
+      "orderIndex": 7,
+      "clientName": "Vetri Developers",
+      "totalLeads": "218",
+      "totalSpent": "₹ 1.33 Lakhs",
+      "siteVisits": "24",
+      "dealValue": "₹ 47.18 Lakhs",
+      "city": "Salem",
+      "projectName": "Vetri Nagar",
+      "isDemo": false
+    }
+  ],
+  "clients": [
+    {
+      "id": "slot-1",
+      "orderIndex": 0,
+      "clientName": "",
+      "slotNumber": 1,
+      "websiteUrl": "",
+      "visible": true,
+      "logoUrl": "/uploads/1796574416932-840bbbea-1f8b-4102-b3f2-6d2cf7e0f328.png",
+      "city": ""
+    },
+    {
+      "id": "slot-2",
+      "logoUrl": "/uploads/1796573585969-f1f1492f-fc39-4b84-bfb3-29773d1ff2a7.png",
+      "visible": true,
+      "slotNumber": 2,
+      "websiteUrl": "",
+      "clientName": "",
+      "city": "",
+      "orderIndex": 1
+    },
+    {
+      "id": "slot-3",
+      "city": "",
+      "visible": true,
+      "logoUrl": "/uploads/1796573817602-9b942ebc-8d7c-4c74-9eb2-f4480f4b0216.png",
+      "clientName": "",
+      "orderIndex": 2,
+      "slotNumber": 3,
+      "websiteUrl": ""
+    },
+    {
+      "id": "slot-4",
+      "city": "",
+      "orderIndex": 3,
+      "logoUrl": "/uploads/1796574215967-c7008e5b-0fe2-47d6-b77d-94897e2e6b4a.png",
+      "visible": true,
+      "clientName": "",
+      "slotNumber": 4,
+      "websiteUrl": ""
+    },
+    {
+      "id": "slot-5",
+      "city": "",
+      "clientName": "",
+      "orderIndex": 4,
+      "logoUrl": "/uploads/1796574271888-c571c742-1e76-4980-8c3d-dea7ae18fef3.png",
+      "visible": true,
+      "slotNumber": 5,
+      "websiteUrl": ""
+    },
+    {
+      "id": "slot-6",
+      "orderIndex": 5,
+      "clientName": "",
+      "city": "",
+      "slotNumber": 6,
+      "websiteUrl": "",
+      "logoUrl": "/uploads/1796574396339-a6af9820-364d-4089-8fb9-8f54319c5732.png",
+      "visible": true
+    },
+    {
+      "id": "slot-7",
+      "websiteUrl": "",
+      "slotNumber": 7,
+      "visible": true,
+      "logoUrl": "/uploads/1796574840797-488ddc5c-727b-4a64-a052-d1f931bddf5e.png",
+      "clientName": "",
+      "orderIndex": 6,
+      "city": ""
+    },
+    {
+      "id": "slot-8",
+      "city": "",
+      "orderIndex": 7,
+      "clientName": "",
+      "logoUrl": "/uploads/1796575078237-bab8a89c-e471-41d7-93e7-bd9957630c86.png",
+      "visible": true,
+      "slotNumber": 8,
+      "websiteUrl": ""
+    },
+    {
+      "id": "slot-9",
+      "city": "",
+      "clientName": "",
+      "orderIndex": 8,
+      "logoUrl": "/uploads/1796575395035-0db5315e-424c-4553-bc00-63c347140302.png",
+      "visible": true,
+      "websiteUrl": "",
+      "slotNumber": 9
+    },
+    {
+      "id": "slot-10",
+      "clientName": "",
+      "logoUrl": "/uploads/1796575798478-1df8d37b-e60d-4ff3-b471-9a41e6796f9d.png",
+      "visible": true,
+      "orderIndex": 9,
+      "websiteUrl": "",
+      "slotNumber": 10,
+      "city": ""
+    },
+    {
+      "id": "slot-11",
+      "logoUrl": "/uploads/1796576547267-3281dced-47b0-4340-8bac-5e6c882c018d.png",
+      "visible": true,
+      "slotNumber": 11,
+      "websiteUrl": "",
+      "orderIndex": 10,
+      "city": "",
+      "clientName": ""
+    },
+    {
+      "id": "slot-12",
+      "logoUrl": "/uploads/1796576696966-1cea6ae0-b847-4f30-b777-2f4072554b01.png",
+      "visible": true,
+      "slotNumber": 12,
+      "websiteUrl": "",
+      "city": "",
+      "orderIndex": 11,
+      "clientName": ""
+    },
+    {
+      "id": "slot-13",
+      "websiteUrl": "",
+      "slotNumber": 13,
+      "logoUrl": "/uploads/1796576751581-c408635e-a838-4122-9c17-fddaea3cfff6.png",
+      "visible": true,
+      "clientName": "",
+      "orderIndex": 12,
+      "city": ""
+    },
+    {
+      "id": "slot-14",
+      "slotNumber": 14,
+      "websiteUrl": "",
+      "city": "",
+      "orderIndex": 13,
+      "clientName": "",
+      "logoUrl": "/uploads/1796577575687-470e8ae3-d4aa-415e-9ef8-c0843da2f546.png",
+      "visible": true
+    },
+    {
+      "id": "slot-15",
+      "slotNumber": 15,
+      "websiteUrl": "",
+      "orderIndex": 14,
+      "clientName": "",
+      "visible": true,
+      "logoUrl": "/uploads/1796577670417-4b13fc3d-d356-42ea-816b-d261521d3dab.png",
+      "city": ""
+    }
+  ],
+  "portfolioVideos": [
+    {
+      "id": "vid_1796578888126_aa966c33",
+      "city": "Chennai",
+      "orderIndex": 0,
+      "clientName": "V R Foundation",
+      "projectName": "Pearl City",
+      "thumbnailUrl": "/uploads/1796579024961-355452ec-928f-4323-8d68-475a1c277423.png",
+      "description": "",
+      "videoUrl": "/uploads/1796578853678-207eaa1e-c3ae-4a14-8703-e3774d3bf3b6.mp4"
+    },
+    {
+      "id": "vid_1796583050163_aad5f074",
+      "clientName": "Sri Velan Realestate",
+      "orderIndex": 1,
+      "videoUrl": "/uploads/1796582915393-aed9baca-c0fc-4ea9-ad27-615c18744520.mp4",
+      "projectName": "Plot",
+      "description": "",
+      "thumbnailUrl": "/uploads/1796583074519-cc2f8a9e-f5e4-42d1-b836-48ed403953c0.png",
+      "city": "Kanuvai"
+    },
+    {
+      "id": "vid_1796583149294_00a03628",
+      "description": "",
+      "projectName": "Plot",
+      "city": "Neelambur",
+      "thumbnailUrl": "/uploads/1796583146634-da9fed3c-111f-41c2-86f8-1a24fe878664.png",
+      "orderIndex": 2,
+      "clientName": "Sri Velan Realestate",
+      "videoUrl": "/uploads/1796583135475-2768e4c9-2917-408c-9fd6-6e09ce15429b.mp4"
+    },
+    {
+      "id": "vid_1796584890457_ff63e019",
+      "videoUrl": "/uploads/1796584496880-9de399ab-52cc-4193-8014-1c2e4d7f1d20.mp4",
+      "clientName": "Vasiyam Homes",
+      "orderIndex": 4,
+      "thumbnailUrl": "/uploads/1796584498672-ca51d4e5-0ecc-4d98-828a-babbbfe3b965.png",
+      "city": "Pondichery",
+      "projectName": "Plots",
+      "description": ""
+    },
+    {
+      "id": "vid_1796584947418_a4072a1a",
+      "description": "",
+      "videoUrl": "/uploads/1796584909737-eeabcfe7-87ca-46fb-a035-07488861116b.mp4",
+      "thumbnailUrl": "/uploads/1796584924929-06ea2600-4e64-4268-b706-5a10e7b590aa.png",
+      "projectName": "Commercial Plot",
+      "city": "Gundur",
+      "orderIndex": 5,
+      "clientName": "Heloacres"
+    }
+  ],
+  "portfolioCreatives": [
+    {
+      "id": "crt_1796579247393_93948f45",
+      "projectName": "Vaagai Garden",
+      "imageUrl": "/uploads/1796579243773-0e494651-4145-4f92-81c0-2f4df053012a.png",
+      "description": "",
+      "category": "Performance Static Ad",
+      "orderIndex": 0,
+      "city": "Chennimalai",
+      "clientName": "CM Promotors"
+    },
+    {
+      "id": "crt_1796579285505_833d1ac2",
+      "clientName": "House of Amethyest",
+      "orderIndex": 1,
+      "imageUrl": "/uploads/1796579280837-94e6be17-33aa-45e6-80fb-af7292dbb2e5.png",
+      "description": "",
+      "projectName": "Commercial Land",
+      "city": "Chennai",
+      "category": "Performance Static Ad"
+    },
+    {
+      "id": "crt_1796579331563_2dc82bf4",
+      "city": "Dharmapuri",
+      "imageUrl": "/uploads/1796579327742-652e6109-64c8-4d7c-a61f-b7393a8bfd7e.png",
+      "description": "",
+      "clientName": "Divine Promotors",
+      "projectName": "Commercial Land",
+      "orderIndex": 2,
+      "category": "Performance Static Ad"
+    },
+    {
+      "id": "crt_1796579373090_b0061bad",
+      "city": "Chennaimalai",
+      "clientName": "CM Promotors",
+      "orderIndex": 3,
+      "imageUrl": "/uploads/1796579370912-96919750-0542-4651-a7c2-ca635bb3ec5c.png",
+      "projectName": "Vaagai Garden",
+      "category": "Performance Static Ad",
+      "description": ""
+    },
+    {
+      "id": "crt_1796579421742_f4799c7e",
+      "city": "Chennai",
+      "category": "Performance Static Ad",
+      "imageUrl": "/uploads/1796579416967-a142d29a-a3f8-41b1-b183-68af5b72ccd3.png",
+      "description": "",
+      "orderIndex": 4,
+      "clientName": "Homee2homee Realtors",
+      "projectName": "Benna Clove"
+    },
+    {
+      "id": "crt_1796579670665_6a867b5f",
+      "city": "Kinathukadavu",
+      "imageUrl": "/uploads/1796579665608-94bbcd9c-1da5-42b7-a5ef-7e7193c3233b.png",
+      "category": "Performance Static Ad",
+      "projectName": "Greenways City",
+      "description": "",
+      "orderIndex": 5,
+      "clientName": "Right Promotors"
+    },
+    {
+      "id": "crt_1796579805610_fe190354",
+      "orderIndex": 6,
+      "clientName": "K R Trichy Plots",
+      "category": "Performance Static Ad",
+      "projectName": "City Garden",
+      "imageUrl": "/uploads/1796579786067-c20f8a5c-18ea-4ff5-a260-300128412c39.png",
+      "city": "Trichy",
+      "description": ""
+    },
+    {
+      "id": "crt_1796579957683_05b78671",
+      "category": "Performance Static Ad",
+      "city": "Pollachi",
+      "orderIndex": 7,
+      "clientName": "Sigaram Developers",
+      "description": "",
+      "projectName": "Plots",
+      "imageUrl": "/uploads/1796579954172-2e2a8b95-6106-4266-a10f-dbb57a203ec9.png"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "tst_1796580409906_214bc39b",
+      "city": "Chennai",
+      "visible": true,
+      "rating": 5,
+      "clientName": "Mr. Alben Bensam",
+      "orderIndex": 0,
+      "heading": "",
+      "photoUrl": "/uploads/1796580657522-8a2f76ab-16d9-4187-a757-953afb242290.png",
+      "message": "“Honestly, The Digital GOAT is absolutely worth every rupee we invested! The quality of service, strategic approach, and dedication of their team exceeded our expectations. They understand the real estate market and helped us generate quality enquiries through well-planned marketing campaigns. From creative design to campaign management, everything was handled professionally. Great value for money and an excellent team to work with. Highly recommended!”"
+    },
+    {
+      "id": "tst_1796580645557_c07f9d80",
+      "message": "“Just give The Digital GOAT one try! You’ll understand the difference in their service and marketing approach. Their team is professional, creative, and genuinely committed to delivering results. We were impressed with their campaign strategies, quality creatives, and the way they handled everything. If you're a real estate business owner looking to grow your business through digital marketing, I highly recommend giving them an opportunity. Definitely worth trying!”",
+      "photoUrl": "/uploads/1796580639616-0bdac757-472f-430e-99da-e84d221e090c.png",
+      "heading": "",
+      "rating": 5,
+      "visible": true,
+      "orderIndex": 1,
+      "clientName": "Ragunath.S",
+      "city": "Chennai"
+    },
+    {
+      "id": "tst_1796580988690_ab790455",
+      "rating": 5,
+      "photoUrl": "/uploads/1796581001586-0fd2dae5-3188-407c-b0df-4b0ce1e18eb1.png",
+      "visible": true,
+      "orderIndex": 2,
+      "clientName": "Manikandan",
+      "heading": "",
+      "message": "“Engaloda Real Estate business-ku digital marketing pannurathula konjam challenges irundhuchu. The Digital GOAT team kitta work panna aarambichathukku appuram, avanga approach rombave different-ah irundhuchu. Engaloda business requirements-ah first understand pannitu, athukku suitable-ah creatives, ad strategies ellame plan pannanga. Especially, campaign performance-ah continuously monitor panni improvements pannurathu romba impressive-ah irundhuchu. Ads mattum run pannama, business growth-ku importance kudukkura team. Real Estate business owners kandippa The Digital GOAT team-ku oru opportunity kuduthu paarunga!”",
+      "city": "Coimbatore"
+    },
+    {
+      "id": "tst_1796581175135_93acb6db",
+      "clientName": "Vinayagam",
+      "orderIndex": 3,
+      "visible": true,
+      "rating": 5,
+      "heading": "",
+      "city": "Trichy",
+      "message": "“அருண்மணியுடன் இணைந்து பணியாற்றியது எங்களுக்கு மிகவும் சிறப்பான அனுபவமாக இருந்தது. எங்கள் தொழிலின் தேவைகளைப் புரிந்துகொண்டு, அதற்கேற்ற விளம்பர உத்திகளையும், தரமான விளம்பர வடிவமைப்புகளையும் வழங்கினார். ஒவ்வொரு கட்டத்திலும் பொறுப்புடனும், அர்ப்பணிப்புடனும் செயல்பட்ட விதம் மிகவும் பிடித்திருந்தது. எங்களுடைய சந்தேகங்களுக்கு உடனுக்குடன் பதிலளித்து, விளம்பரங்களின் செயல்திறனை மேம்படுத்துவதிலும் தொடர்ந்து கவனம் செலுத்தினார். அருண்மணியுடன் பணியாற்றியது உண்மையிலேயே மகிழ்ச்சியான அனுபவம். டிஜிட்டல் விளம்பரம் மூலம் தங்கள் தொழிலை வளர்க்க விரும்புபவர்கள் இவருக்கு ஒரு வாய்ப்பு கொடுத்துப் பாருங்கள். நிச்சயம் நல்ல அனுபவம் கிடைக்கும்!”",
+      "photoUrl": "/uploads/1796581171654-bd29e7eb-2e82-4d75-a1fe-8da2e2e0118a.png"
+    },
+    {
+      "id": "tst_1796582656174_223f2236",
+      "heading": "",
+      "city": "Chengalpattu",
+      "photoUrl": "/uploads/1796582675411-1d8941ea-22dc-47d2-9284-32a5780044c5.png",
+      "message": "“Are you tired of spending money on ads without getting the right results? Working with Arunmani was a completely different experience — he understood our business, improved our marketing approach, and made every advertising effort feel worthwhile!”",
+      "rating": 5,
+      "orderIndex": 4,
+      "clientName": "Karthikeyan S",
+      "visible": true
+    }
+  ],
+  "teamInfo": {
+    "subheadline": "Your Business Is In Good Hands.",
+    "description": "When you work with us, you get a team that understands your business, manages your campaigns, and works every day to improve your results.",
+    "ctaLabel": "TALK WITH ARUNMANI",
+    "headline": "Meet the Team Behind Your Growth",
+    "disclaimer": "Figures represent agency-reported historical campaign metrics and are subject to independent verification before publication.",
+    "stats": [
+      {
+        "value": "04+ Years",
+        "id": "experience",
+        "label": "Industry Experience"
+      },
+      {
+        "id": "brands",
+        "label": "Worked With",
+        "value": "100+ Brands"
+      },
+      {
+        "id": "ad-spend",
+        "value": "₹0.89 Cr+",
+        "label": "Ad Spend Managed"
+      },
+      {
+        "id": "leads",
+        "label": "Leads Generated",
+        "value": "10,000+"
+      },
+      {
+        "id": "bookings",
+        "label": "Property Bookings Generated",
+        "value": "500+"
+      },
+      {
+        "label": "Deal Value Influenced",
+        "value": "₹45 Cr+",
+        "id": "deal-value"
+      }
+    ],
+    "photoUrl": "/uploads/1796629222368-67c553b3-7066-4a0f-bccb-90bf7d5f1090.png"
+  },
+  "siteSettings": {
+    "heroPrimaryCta": "BOOK YOUR FREE STRATEGY CALL",
+    "heroHighlight": "(Without Wasting Money on Random Ads or Boosted Posts)",
+    "buyerJourneyResourceUrl": "",
+    "buyerJourneyHeadline": "Unlock Our Exclusive Buyer Journey Method for Getting Real Site Visits",
+    "heroHeadline": "We Help Real Estate Businesses Reach Potential Buyers Through Strategic Meta Ads",
+    "finalCtaHeadline": "Your Next Real Estate Success Story Starts Here.",
+    "heroSubheadline": "Whether you're promoting residential plots, villas, apartments or new property projects, we help you reach potential buyers through professionally managed Meta Ads campaigns. From creative planning and audience research to campaign management and performance optimization, we focus on creating better",
+    "facebookUrl": "https://www.facebook.com/profile.php?id=61580606649438",
+    "businessEmail": "digitalgoat13@gmail.com",
+    "heroTagline": "— Powered by Our Proven Buyer Journey Method.",
+    "finalCtaButton": "BOOK A FREE STRATEGY CALL",
+    "instagramUrl": "https://www.instagram.com/digitalgoat_/",
+    "finalCtaDescription": "Stop wasting your advertising budget on unqualified enquiries. Let's build a smarter strategy to attract potential property buyers and generate meaningful site visit opportunities.",
+    "copyrightText": "© 2026 THE DIGITAL GOAT. All rights reserved.",
+    "heroBelowCta": "Let's understand your project and build a smarter buyer acquisition strategy.",
+    "buyerJourneyResourceLabel": "Download Buyer Journey Method Guide (PDF)",
+    "whatsappNumber": "+91 9080632564",
+    "linkedinUrl": "https://linkedin.com",
+    "buyerJourneyCta": "UNLOCK THE BUYER JOURNEY METHOD",
+    "footerDescription": "Premium performance marketing agency built exclusively for real estate builders, layout promoters, developers, and realtors across Tamil Nadu.",
+    "finalCtaSubtext": "Let's talk about your project. Let's plan your growth.",
+    "buyerJourneyDescription": "Discover the strategic approach we use to turn property enquiries into meaningful buyer interactions and real site visit opportunities.",
+    "heroSecondaryCta": "EXPLORE OUR RESULTS"
+  }
+}

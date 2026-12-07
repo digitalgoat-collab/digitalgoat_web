@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { sanitizeUrl } from '../lib/defaults';
@@ -15,6 +15,11 @@ export function TeamSection({
 }: TeamSectionProps) {
   const [photoError, setPhotoError] = useState(false);
   const safePhoto = sanitizeUrl(teamInfo.photoUrl);
+
+  useEffect(() => {
+    setPhotoError(false);
+  }, [safePhoto]);
+
   const showPhoto = Boolean(safePhoto) && !photoError;
 
   return (

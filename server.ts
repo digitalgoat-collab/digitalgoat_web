@@ -30,10 +30,12 @@ function resolveServerPort(): number {
 
 const PORT = resolveServerPort();
 const DATA_DIR = path.resolve(__dirname, 'data');
-const UPLOAD_DIR = path.resolve(DATA_DIR, 'uploads');
+const DATA_UPLOAD_DIR = path.resolve(DATA_DIR, 'uploads');
+const PUBLIC_UPLOAD_DIR = path.resolve(__dirname, 'public', 'uploads');
 const CMS_FILE = path.resolve(DATA_DIR, 'cms-store.json');
 
-fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+fs.mkdirSync(DATA_UPLOAD_DIR, { recursive: true });
+fs.mkdirSync(PUBLIC_UPLOAD_DIR, { recursive: true });
 
 interface PublicCmsStore {
   campaigns: Record<string, unknown>[];
@@ -89,6 +91,16 @@ function readPublicCmsStore(): PublicCmsStore {
   }
 }
 
+const staticUploadOptions = {
+  dotfiles: 'deny' as const,
+  index: false,
+  fallthrough: true,
+  setHeaders: (res: express.Response) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+  },
+};
+
 async function startServer() {
   const app = express();
   app.set('trust proxy', 1);
@@ -102,18 +114,11 @@ async function startServer() {
     res.json(readPublicCmsStore());
   });
 
-  // Static serving for genuine published uploads
+  // Serve /uploads from public/uploads first (Git/Vercel compatible), then fallback to data/uploads
   app.use(
     '/uploads',
-    express.static(UPLOAD_DIR, {
-      dotfiles: 'deny',
-      index: false,
-      fallthrough: true,
-      setHeaders: (res) => {
-        res.setHeader('X-Content-Type-Options', 'nosniff');
-        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-      },
-    }),
+    express.static(PUBLIC_UPLOAD_DIR, staticUploadOptions),
+    express.static(DATA_UPLOAD_DIR, staticUploadOptions),
     (_req, res) => {
       res.setHeader('Cache-Control', 'no-store');
       res.status(404).end();

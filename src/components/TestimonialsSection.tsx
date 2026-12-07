@@ -25,7 +25,12 @@ export function TestimonialsSection({
       Boolean(t.message?.trim()),
   );
   const [activeIndex, setActiveIndex] = useState(0);
+  const [brokenPhotos, setBrokenPhotos] = useState<Record<string, boolean>>({});
   const touchStartX = useRef<number | null>(null);
+
+  const markBrokenPhoto = (url: string) => {
+    setBrokenPhotos((prev) => (prev[url] ? prev : { ...prev, [url]: true }));
+  };
 
   useEffect(() => {
     setActiveIndex((prev) =>
@@ -51,6 +56,7 @@ export function TestimonialsSection({
   }
 
   const active = visibleTestimonials[activeIndex] || visibleTestimonials[0];
+  const activePhotoUrl = sanitizeUrl(active.photoUrl);
 
   return (
     <section
@@ -168,12 +174,13 @@ export function TestimonialsSection({
 
                 {/* Client Profile Photo */}
                 <div className="mt-8 sm:mt-10">
-                  {sanitizeUrl(active.photoUrl) ? (
+                  {activePhotoUrl && !brokenPhotos[activePhotoUrl] ? (
                     <img
-                      src={sanitizeUrl(active.photoUrl)}
+                      src={activePhotoUrl}
                       alt={`${active.clientName} profile photo`}
                       referrerPolicy="no-referrer"
                       loading="lazy"
+                      onError={() => markBrokenPhoto(activePhotoUrl)}
                       className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-[#C43D63]/75 shadow-[0_0_28px_rgba(196,61,99,0.28)]"
                     />
                   ) : (

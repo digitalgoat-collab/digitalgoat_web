@@ -6,6 +6,7 @@ import {
   query,
   where,
 } from 'firebase/firestore';
+import publishedContent from '../data/publishedContent.json';
 import type {
   Campaign,
   ClientSlot,
@@ -55,13 +56,52 @@ function mergeClientSlots(saved: ClientSlot[]): ClientSlot[] {
 
 function filterVerifiedCampaigns(items: Campaign[]): Campaign[] {
   return items.filter(
-    (c) => !c.isDemo && Boolean(c.clientName?.trim()) && Boolean(c.projectName?.trim()),
+    (c) =>
+      !c.isDemo &&
+      Boolean(c.clientName?.trim()) &&
+      Boolean(c.projectName?.trim()),
   );
 }
 
-export async function fetchPublicCms(): Promise<PublicCmsSnapshot> {
+export function getInitialPublishedContent(): {
+  campaigns: Campaign[];
+  clients: ClientSlot[];
+  videos: PortfolioVideo[];
+  creatives: PortfolioCreative[];
+  testimonials: Testimonial[];
+  teamInfo: TeamInfo;
+  settings: SiteSettings;
+} {
+  const raw = publishedContent as Partial<PublicCmsSnapshot>;
+  return {
+    campaigns: filterVerifiedCampaigns(
+      Array.isArray(raw.campaigns) ? raw.campaigns : [],
+    ),
+    clients: mergeClientSlots(Array.isArray(raw.clients) ? raw.clients : []),
+    videos: Array.isArray(raw.portfolioVideos) ? raw.portfolioVideos : [],
+    creatives: Array.isArray(raw.portfolioCreatives)
+      ? raw.portfolioCreatives
+      : [],
+    testimonials: Array.isArray(raw.testimonials) ? raw.testimonials : [],
+    teamInfo: raw.teamInfo
+      ? { ...DEFAULT_TEAM_INFO, ...raw.teamInfo }
+      : DEFAULT_TEAM_INFO,
+    settings: raw.siteSettings
+      ? {
+          ...DEFAULT_SITE_SETTINGS,
+          ...raw.siteSettings,
+          whatsappNumber: OFFICIAL_WHATSAPP_NUMBER,
+        }
+      : DEFAULT_SITE_SETTINGS,
+  };
+}
+
+export async function fetchPublicCms(): Promise<PublicCmsSnapshot | null> {
   const res = await fetch('/api/cms');
-  if (!res.ok) throw new Error('Unable to load website content.');
+  if (!res.ok) return null;
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) return null;
+
   const data = (await res.json()) as Partial<PublicCmsSnapshot>;
   return {
     campaigns: filterVerifiedCampaigns(
@@ -105,7 +145,7 @@ export function subscribeCampaigns(onData: (items: Campaign[]) => void) {
       onData(filterVerifiedCampaigns(list));
     },
     () => {
-      // Fallback handled by server CMS snapshot
+      // Static published snapshot remains active
     },
   );
 }
@@ -126,7 +166,7 @@ export function subscribeClients(onData: (items: ClientSlot[]) => void) {
       onData(mergeClientSlots(list));
     },
     () => {
-      // Fallback handled by server CMS snapshot
+      // Static published snapshot remains active
     },
   );
 }
@@ -150,7 +190,7 @@ export function subscribePortfolioVideos(
       );
     },
     () => {
-      // Fallback handled by server CMS snapshot
+      // Static published snapshot remains active
     },
   );
 }
@@ -174,7 +214,7 @@ export function subscribePortfolioCreatives(
       );
     },
     () => {
-      // Fallback handled by server CMS snapshot
+      // Static published snapshot remains active
     },
   );
 }
@@ -196,7 +236,7 @@ export function subscribeTestimonials(onData: (items: Testimonial[]) => void) {
       );
     },
     () => {
-      // Fallback handled by server CMS snapshot
+      // Static published snapshot remains active
     },
   );
 }
@@ -218,7 +258,7 @@ export function subscribeMindMapNodes(onData: (items: MindMapNode[]) => void) {
       );
     },
     () => {
-      // Fallback handled by server CMS snapshot
+      // Static published snapshot remains active
     },
   );
 }
@@ -232,7 +272,7 @@ export function subscribeTeamInfo(onData: (info: TeamInfo) => void) {
       }
     },
     () => {
-      // Fallback handled by server CMS snapshot
+      // Static published snapshot remains active
     },
   );
 }
@@ -250,7 +290,7 @@ export function subscribeSiteSettings(onData: (settings: SiteSettings) => void) 
       }
     },
     () => {
-      // Fallback handled by server CMS snapshot
+      // Static published snapshot remains active
     },
   );
 }
