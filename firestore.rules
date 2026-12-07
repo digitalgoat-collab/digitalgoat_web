@@ -1,0 +1,469 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net — default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Reusable Global Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'sai615kutty@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isSafeUrlOrEmpty(val, maxLen) {
+      return val is string && val.size() <= maxLen && (
+        val == '' ||
+        val.matches('^https?://.*') ||
+        val.matches('^/.*')
+      );
+    }
+
+    // 3. Entity Validation Blueprints (Anti-Update-Gap)
+    function isValidCampaign(data) {
+      return data.keys().hasAll([
+          'clientName', 'city', 'projectName', 'totalLeads', 'totalSpent',
+          'siteVisits', 'bookings', 'dealValue', 'isDemo', 'orderIndex',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'clientName', 'city', 'projectName', 'totalLeads', 'totalSpent',
+          'siteVisits', 'bookings', 'dealValue', 'isDemo', 'orderIndex',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 120 &&
+        data.city is string && data.city.size() >= 1 && data.city.size() <= 80 &&
+        data.projectName is string && data.projectName.size() >= 1 && data.projectName.size() <= 140 &&
+        data.totalLeads is string && data.totalLeads.size() >= 1 && data.totalLeads.size() <= 40 &&
+        data.totalSpent is string && data.totalSpent.size() >= 1 && data.totalSpent.size() <= 40 &&
+        data.siteVisits is string && data.siteVisits.size() >= 1 && data.siteVisits.size() <= 40 &&
+        data.bookings is string && data.bookings.size() >= 1 && data.bookings.size() <= 40 &&
+        data.dealValue is string && data.dealValue.size() >= 1 && data.dealValue.size() <= 60 &&
+        data.isDemo is bool &&
+        data.orderIndex is number && data.orderIndex >= 0 && data.orderIndex <= 10000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCampaignScreenshot(data) {
+      return data.keys().hasAll([
+          'clientName', 'city', 'projectName', 'imageUrls', 'orderIndex',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'clientName', 'city', 'projectName', 'imageUrls', 'orderIndex',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 120 &&
+        data.city is string && data.city.size() >= 1 && data.city.size() <= 80 &&
+        data.projectName is string && data.projectName.size() >= 1 && data.projectName.size() <= 140 &&
+        data.imageUrls is list && data.imageUrls.size() >= 1 && data.imageUrls.size() <= 10 &&
+        isSafeUrlOrEmpty(data.imageUrls[0], 500) &&
+        data.orderIndex is number && data.orderIndex >= 0 && data.orderIndex <= 10000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidClient(data) {
+      return data.keys().hasAll([
+          'slotNumber', 'clientName', 'city', 'logoUrl', 'websiteUrl',
+          'visible', 'orderIndex', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'slotNumber', 'clientName', 'city', 'logoUrl', 'websiteUrl',
+          'visible', 'orderIndex', 'updatedAt'
+        ]) &&
+        data.slotNumber is number && data.slotNumber >= 1 && data.slotNumber <= 15 &&
+        data.clientName is string && data.clientName.size() <= 120 &&
+        data.city is string && data.city.size() <= 80 &&
+        isSafeUrlOrEmpty(data.logoUrl, 500) &&
+        isSafeUrlOrEmpty(data.websiteUrl, 300) &&
+        data.visible is bool &&
+        data.orderIndex is number && data.orderIndex >= 0 && data.orderIndex <= 100 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPortfolioVideo(data) {
+      return data.keys().hasAll([
+          'clientName', 'city', 'projectName', 'description', 'videoUrl',
+          'thumbnailUrl', 'orderIndex', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'clientName', 'city', 'projectName', 'description', 'videoUrl',
+          'thumbnailUrl', 'orderIndex', 'createdAt', 'updatedAt'
+        ]) &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 120 &&
+        data.city is string && data.city.size() >= 1 && data.city.size() <= 80 &&
+        data.projectName is string && data.projectName.size() >= 1 && data.projectName.size() <= 140 &&
+        data.description is string && data.description.size() <= 500 &&
+        isSafeUrlOrEmpty(data.videoUrl, 500) &&
+        isSafeUrlOrEmpty(data.thumbnailUrl, 500) &&
+        data.orderIndex is number && data.orderIndex >= 0 && data.orderIndex <= 10000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidPortfolioCreative(data) {
+      return data.keys().hasAll([
+          'clientName', 'city', 'projectName', 'category', 'description',
+          'imageUrl', 'orderIndex', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'clientName', 'city', 'projectName', 'category', 'description',
+          'imageUrl', 'orderIndex', 'createdAt', 'updatedAt'
+        ]) &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 120 &&
+        data.city is string && data.city.size() >= 1 && data.city.size() <= 80 &&
+        data.projectName is string && data.projectName.size() >= 1 && data.projectName.size() <= 140 &&
+        data.category is string && data.category.size() >= 1 && data.category.size() <= 80 &&
+        data.description is string && data.description.size() <= 500 &&
+        data.imageUrl is string && data.imageUrl.size() >= 1 && isSafeUrlOrEmpty(data.imageUrl, 500) &&
+        data.orderIndex is number && data.orderIndex >= 0 && data.orderIndex <= 10000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTestimonial(data) {
+      return data.keys().hasAll([
+          'clientName', 'city', 'heading', 'message', 'photoUrl',
+          'rating', 'visible', 'orderIndex', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'clientName', 'city', 'heading', 'message', 'photoUrl',
+          'rating', 'visible', 'orderIndex', 'createdAt', 'updatedAt'
+        ]) &&
+        data.clientName is string && data.clientName.size() >= 1 && data.clientName.size() <= 120 &&
+        data.city is string && data.city.size() >= 1 && data.city.size() <= 80 &&
+        data.heading is string && data.heading.size() <= 160 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 1200 &&
+        isSafeUrlOrEmpty(data.photoUrl, 500) &&
+        data.rating is number && data.rating >= 1 && data.rating <= 5 &&
+        data.visible is bool &&
+        data.orderIndex is number && data.orderIndex >= 0 && data.orderIndex <= 10000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMindMapNode(data) {
+      return data.keys().hasAll([
+          'title', 'description', 'orderIndex', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'title', 'description', 'orderIndex', 'updatedAt'
+        ]) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 80 &&
+        data.description is string && data.description.size() <= 320 &&
+        data.orderIndex is number && data.orderIndex >= 0 && data.orderIndex <= 100 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTeamInfo(data) {
+      return data.keys().hasAll([
+          'headline', 'subheadline', 'description', 'photoUrl', 'disclaimer',
+          'ctaLabel', 'stats', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'headline', 'subheadline', 'description', 'photoUrl', 'disclaimer',
+          'ctaLabel', 'stats', 'updatedAt'
+        ]) &&
+        data.headline is string && data.headline.size() >= 1 && data.headline.size() <= 160 &&
+        data.subheadline is string && data.subheadline.size() >= 1 && data.subheadline.size() <= 160 &&
+        data.description is string && data.description.size() >= 1 && data.description.size() <= 800 &&
+        isSafeUrlOrEmpty(data.photoUrl, 500) &&
+        data.disclaimer is string && data.disclaimer.size() <= 300 &&
+        data.ctaLabel is string && data.ctaLabel.size() >= 1 && data.ctaLabel.size() <= 80 &&
+        data.stats is list && data.stats.size() >= 1 && data.stats.size() <= 6 &&
+        data.stats[0] is map &&
+        data.stats[0].keys().hasOnly(['id', 'value', 'label']) &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidEnquiry(data) {
+      return data.keys().hasAll([
+          'source', 'name', 'companyName', 'mobile', 'city', 'projectType',
+          'email', 'preferredTime', 'consentAccepted', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'source', 'name', 'companyName', 'mobile', 'city', 'projectType',
+          'email', 'preferredTime', 'consentAccepted', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.source in ['strategy_call', 'talk_with_arunmani', 'buyer_journey_method'] &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 120 &&
+        data.companyName is string && data.companyName.size() >= 1 && data.companyName.size() <= 140 &&
+        data.mobile is string && data.mobile.size() >= 10 && data.mobile.size() <= 20 &&
+        data.mobile.matches('^(\\+91[\\-\\s]?)?[6-9][0-9]{9}$') &&
+        data.city is string && data.city.size() <= 100 &&
+        data.projectType is string && data.projectType.size() <= 80 &&
+        data.email is string && data.email.size() <= 160 &&
+        data.preferredTime is string && data.preferredTime.size() <= 120 &&
+        data.consentAccepted == true &&
+        data.status in ['New', 'Contacted', 'Qualified', 'Converted', 'Junk'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+          'heroHeadline', 'heroHighlight', 'heroTagline', 'heroSubheadline',
+          'heroPrimaryCta', 'heroSecondaryCta', 'heroBelowCta',
+          'buyerJourneyHeadline', 'buyerJourneyDescription', 'buyerJourneyCta',
+          'buyerJourneyResourceUrl', 'buyerJourneyResourceLabel',
+          'finalCtaHeadline', 'finalCtaDescription', 'finalCtaButton', 'finalCtaSubtext',
+          'whatsappNumber', 'businessEmail', 'instagramUrl', 'facebookUrl', 'linkedinUrl',
+          'footerDescription', 'copyrightText', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'heroHeadline', 'heroHighlight', 'heroTagline', 'heroSubheadline',
+          'heroPrimaryCta', 'heroSecondaryCta', 'heroBelowCta',
+          'buyerJourneyHeadline', 'buyerJourneyDescription', 'buyerJourneyCta',
+          'buyerJourneyResourceUrl', 'buyerJourneyResourceLabel',
+          'finalCtaHeadline', 'finalCtaDescription', 'finalCtaButton', 'finalCtaSubtext',
+          'whatsappNumber', 'businessEmail', 'instagramUrl', 'facebookUrl', 'linkedinUrl',
+          'footerDescription', 'copyrightText', 'updatedAt'
+        ]) &&
+        data.heroHeadline is string && data.heroHeadline.size() >= 1 && data.heroHeadline.size() <= 240 &&
+        data.heroHighlight is string && data.heroHighlight.size() >= 1 && data.heroHighlight.size() <= 120 &&
+        data.heroTagline is string && data.heroTagline.size() >= 1 && data.heroTagline.size() <= 200 &&
+        data.heroSubheadline is string && data.heroSubheadline.size() >= 1 && data.heroSubheadline.size() <= 500 &&
+        data.heroPrimaryCta is string && data.heroPrimaryCta.size() >= 1 && data.heroPrimaryCta.size() <= 80 &&
+        data.heroSecondaryCta is string && data.heroSecondaryCta.size() >= 1 && data.heroSecondaryCta.size() <= 80 &&
+        data.heroBelowCta is string && data.heroBelowCta.size() >= 1 && data.heroBelowCta.size() <= 200 &&
+        data.buyerJourneyHeadline is string && data.buyerJourneyHeadline.size() >= 1 && data.buyerJourneyHeadline.size() <= 200 &&
+        data.buyerJourneyDescription is string && data.buyerJourneyDescription.size() >= 1 && data.buyerJourneyDescription.size() <= 500 &&
+        data.buyerJourneyCta is string && data.buyerJourneyCta.size() >= 1 && data.buyerJourneyCta.size() <= 80 &&
+        isSafeUrlOrEmpty(data.buyerJourneyResourceUrl, 500) &&
+        data.buyerJourneyResourceLabel is string && data.buyerJourneyResourceLabel.size() <= 120 &&
+        data.finalCtaHeadline is string && data.finalCtaHeadline.size() >= 1 && data.finalCtaHeadline.size() <= 200 &&
+        data.finalCtaDescription is string && data.finalCtaDescription.size() >= 1 && data.finalCtaDescription.size() <= 500 &&
+        data.finalCtaButton is string && data.finalCtaButton.size() >= 1 && data.finalCtaButton.size() <= 80 &&
+        data.finalCtaSubtext is string && data.finalCtaSubtext.size() >= 1 && data.finalCtaSubtext.size() <= 200 &&
+        data.whatsappNumber is string && data.whatsappNumber.size() <= 25 &&
+        data.businessEmail is string && data.businessEmail.size() <= 160 &&
+        isSafeUrlOrEmpty(data.instagramUrl, 300) &&
+        isSafeUrlOrEmpty(data.facebookUrl, 300) &&
+        isSafeUrlOrEmpty(data.linkedinUrl, 300) &&
+        data.footerDescription is string && data.footerDescription.size() <= 400 &&
+        data.copyrightText is string && data.copyrightText.size() <= 160 &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['email', 'role', 'createdAt']) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 160 &&
+        data.role == 'admin' &&
+        data.createdAt is timestamp;
+    }
+
+    // 4. Connection Validation Document
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // 5. Public Showcase Collections (Public Read, Strictly Admin Write)
+    match /campaigns/{campaignId} {
+      allow get: if isValidId(campaignId);
+      allow list: if resource.data.orderIndex >= 0;
+      allow create: if isValidId(campaignId) && isValidCampaign(incoming()) &&
+        incoming().createdAt == request.time && incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isValidId(campaignId) && isValidCampaign(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'clientName', 'city', 'projectName', 'totalLeads', 'totalSpent',
+          'siteVisits', 'bookings', 'dealValue', 'isDemo', 'orderIndex', 'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isValidId(campaignId) && isAdmin();
+    }
+
+    match /campaignScreenshots/{screenshotId} {
+      allow get: if isValidId(screenshotId);
+      allow list: if resource.data.orderIndex >= 0;
+      allow create: if isValidId(screenshotId) && isValidCampaignScreenshot(incoming()) &&
+        incoming().createdAt == request.time && incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isValidId(screenshotId) && isValidCampaignScreenshot(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'clientName', 'city', 'projectName', 'imageUrls', 'orderIndex', 'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isValidId(screenshotId) && isAdmin();
+    }
+
+    match /clients/{clientId} {
+      allow get: if isValidId(clientId);
+      allow list: if resource.data.slotNumber >= 1;
+      allow create: if isValidId(clientId) && isValidClient(incoming()) &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isValidId(clientId) && isValidClient(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'slotNumber', 'clientName', 'city', 'logoUrl', 'websiteUrl', 'visible', 'orderIndex', 'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isValidId(clientId) && isAdmin();
+    }
+
+    match /portfolioVideos/{videoId} {
+      allow get: if isValidId(videoId);
+      allow list: if resource.data.orderIndex >= 0;
+      allow create: if isValidId(videoId) && isValidPortfolioVideo(incoming()) &&
+        incoming().createdAt == request.time && incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isValidId(videoId) && isValidPortfolioVideo(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'clientName', 'city', 'projectName', 'description', 'videoUrl',
+          'thumbnailUrl', 'orderIndex', 'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isValidId(videoId) && isAdmin();
+    }
+
+    match /portfolioCreatives/{creativeId} {
+      allow get: if isValidId(creativeId);
+      allow list: if resource.data.orderIndex >= 0;
+      allow create: if isValidId(creativeId) && isValidPortfolioCreative(incoming()) &&
+        incoming().createdAt == request.time && incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isValidId(creativeId) && isValidPortfolioCreative(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'clientName', 'city', 'projectName', 'category', 'description',
+          'imageUrl', 'orderIndex', 'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isValidId(creativeId) && isAdmin();
+    }
+
+    match /testimonials/{testimonialId} {
+      allow get: if isValidId(testimonialId);
+      allow list: if resource.data.orderIndex >= 0;
+      allow create: if isValidId(testimonialId) && isValidTestimonial(incoming()) &&
+        incoming().createdAt == request.time && incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isValidId(testimonialId) && isValidTestimonial(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'clientName', 'city', 'heading', 'message', 'photoUrl',
+          'rating', 'visible', 'orderIndex', 'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isValidId(testimonialId) && isAdmin();
+    }
+
+    match /mindMapNodes/{nodeId} {
+      allow get: if isValidId(nodeId);
+      allow list: if resource.data.orderIndex >= 0;
+      allow create: if isValidId(nodeId) && isValidMindMapNode(incoming()) &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isValidId(nodeId) && isValidMindMapNode(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'description', 'orderIndex', 'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if isValidId(nodeId) && isAdmin();
+    }
+
+    match /teamInfo/{docId} {
+      allow get: if isValidId(docId) && docId == 'main';
+      allow list: if false;
+      allow create: if isValidId(docId) && docId == 'main' &&
+        isValidTeamInfo(incoming()) && incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isValidId(docId) && docId == 'main' &&
+        isValidTeamInfo(incoming()) && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'headline', 'subheadline', 'description', 'photoUrl', 'disclaimer',
+          'ctaLabel', 'stats', 'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if false;
+    }
+
+    match /siteSettings/{docId} {
+      allow get: if isValidId(docId) && docId == 'main';
+      allow list: if false;
+      allow create: if isValidId(docId) && docId == 'main' &&
+        isValidSiteSettings(incoming()) && incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isValidId(docId) && docId == 'main' &&
+        isValidSiteSettings(incoming()) && incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'heroHeadline', 'heroHighlight', 'heroTagline', 'heroSubheadline',
+          'heroPrimaryCta', 'heroSecondaryCta', 'heroBelowCta',
+          'buyerJourneyHeadline', 'buyerJourneyDescription', 'buyerJourneyCta',
+          'buyerJourneyResourceUrl', 'buyerJourneyResourceLabel',
+          'finalCtaHeadline', 'finalCtaDescription', 'finalCtaButton', 'finalCtaSubtext',
+          'whatsappNumber', 'businessEmail', 'instagramUrl', 'facebookUrl', 'linkedinUrl',
+          'footerDescription', 'copyrightText', 'updatedAt'
+        ]) &&
+        isAdmin();
+      allow delete: if false;
+    }
+
+    // 6. Enquiries Collection (Strict PII Isolation: Public Create Only, Admin Read/Update/Delete)
+    match /enquiries/{enquiryId} {
+      allow get: if isValidId(enquiryId) && isAdmin();
+      allow list: if isAdmin() && resource.data.source in ['strategy_call', 'talk_with_arunmani', 'buyer_journey_method'];
+      allow create: if isValidId(enquiryId) &&
+        isValidEnquiry(incoming()) &&
+        incoming().status == 'New' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(enquiryId) &&
+        isValidEnquiry(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().source == existing().source &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        isAdmin();
+      allow delete: if isValidId(enquiryId) && isAdmin();
+    }
+
+    // 7. Admin Registry (Strictly Admin Managed)
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isAdmin();
+      allow list: if isAdmin() && resource.data.role == 'admin';
+      allow create: if isValidId(adminId) && isValidAdminUser(incoming()) &&
+        incoming().createdAt == request.time && isAdmin();
+      allow update: if false;
+      allow delete: if isValidId(adminId) && isAdmin();
+    }
+  }
+}

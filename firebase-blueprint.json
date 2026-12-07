@@ -1,0 +1,362 @@
+{
+  "entities": {
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Real estate performance marketing campaign result card.",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "projectName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "totalLeads": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "totalSpent": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "siteVisits": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "bookings": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "dealValue": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "isDemo": { "type": "boolean" },
+        "orderIndex": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "clientName",
+        "city",
+        "projectName",
+        "totalLeads",
+        "totalSpent",
+        "siteVisits",
+        "bookings",
+        "dealValue",
+        "isDemo",
+        "orderIndex",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CampaignScreenshot": {
+      "title": "CampaignScreenshot",
+      "description": "Real campaign proof screenshots uploaded by admin.",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "projectName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "imageUrls": { "type": "array", "description": "Up to 10 uploaded screenshot URLs" },
+        "orderIndex": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "clientName",
+        "city",
+        "projectName",
+        "imageUrls",
+        "orderIndex",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "One of 15 editable real estate brand client slots.",
+      "type": "object",
+      "properties": {
+        "slotNumber": { "type": "number" },
+        "clientName": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 80 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "websiteUrl": { "type": "string", "maxLength": 300 },
+        "visible": { "type": "boolean" },
+        "orderIndex": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "slotNumber",
+        "clientName",
+        "city",
+        "logoUrl",
+        "websiteUrl",
+        "visible",
+        "orderIndex",
+        "updatedAt"
+      ]
+    },
+    "PortfolioVideo": {
+      "title": "PortfolioVideo",
+      "description": "Real estate video reel / ad work item.",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "projectName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 500 },
+        "videoUrl": { "type": "string", "maxLength": 500 },
+        "thumbnailUrl": { "type": "string", "maxLength": 500 },
+        "orderIndex": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "clientName",
+        "city",
+        "projectName",
+        "description",
+        "videoUrl",
+        "thumbnailUrl",
+        "orderIndex",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PortfolioCreative": {
+      "title": "PortfolioCreative",
+      "description": "Real estate static ad creative showcase item.",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "projectName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 500 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "orderIndex": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "clientName",
+        "city",
+        "projectName",
+        "category",
+        "description",
+        "imageUrl",
+        "orderIndex",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Verified client testimonial card managed by Admin.",
+      "type": "object",
+      "properties": {
+        "clientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "city": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "heading": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "rating": { "type": "number" },
+        "visible": { "type": "boolean" },
+        "orderIndex": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "clientName",
+        "city",
+        "heading",
+        "message",
+        "photoUrl",
+        "rating",
+        "visible",
+        "orderIndex",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MindMapNode": {
+      "title": "MindMapNode",
+      "description": "Editable surrounding node in the How We Work floating mind map.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 320 },
+        "orderIndex": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "orderIndex", "updatedAt"]
+    },
+    "TeamInfo": {
+      "title": "TeamInfo",
+      "description": "Agency team portrait, intro copy, and 6 editable experience statistics.",
+      "type": "object",
+      "properties": {
+        "headline": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subheadline": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "photoUrl": { "type": "string", "maxLength": 500 },
+        "disclaimer": { "type": "string", "maxLength": 300 },
+        "ctaLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "stats": { "type": "array", "description": "6 editable metric objects" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "headline",
+        "subheadline",
+        "description",
+        "photoUrl",
+        "disclaimer",
+        "ctaLabel",
+        "stats",
+        "updatedAt"
+      ]
+    },
+    "Enquiry": {
+      "title": "Enquiry",
+      "description": "Lead submission from strategy call, Talk with Arunmani, or Buyer Journey Method.",
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "enum": ["strategy_call", "talk_with_arunmani", "buyer_journey_method"]
+        },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "companyName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "mobile": {
+          "type": "string",
+          "pattern": "^(\\+91[\\-\\s]?)?[6-9]\\d{9}$",
+          "maxLength": 20
+        },
+        "city": { "type": "string", "maxLength": 100 },
+        "projectType": { "type": "string", "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 160 },
+        "preferredTime": { "type": "string", "maxLength": 120 },
+        "consentAccepted": { "type": "boolean" },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Contacted", "Qualified", "Converted", "Junk"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "source",
+        "name",
+        "companyName",
+        "mobile",
+        "city",
+        "projectType",
+        "email",
+        "preferredTime",
+        "consentAccepted",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Editable website headlines, descriptions, CTAs, resource links, and contact details.",
+      "type": "object",
+      "properties": {
+        "heroHeadline": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "heroHighlight": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "heroTagline": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "heroSubheadline": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "heroPrimaryCta": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "heroSecondaryCta": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "heroBelowCta": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "buyerJourneyHeadline": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "buyerJourneyDescription": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "buyerJourneyCta": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "buyerJourneyResourceUrl": { "type": "string", "maxLength": 500 },
+        "buyerJourneyResourceLabel": { "type": "string", "maxLength": 120 },
+        "finalCtaHeadline": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "finalCtaDescription": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "finalCtaButton": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "finalCtaSubtext": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "whatsappNumber": { "type": "string", "maxLength": 25 },
+        "businessEmail": { "type": "string", "maxLength": 160 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "footerDescription": { "type": "string", "maxLength": 400 },
+        "copyrightText": { "type": "string", "maxLength": 160 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "heroHeadline",
+        "heroHighlight",
+        "heroTagline",
+        "heroSubheadline",
+        "heroPrimaryCta",
+        "heroSecondaryCta",
+        "heroBelowCta",
+        "buyerJourneyHeadline",
+        "buyerJourneyDescription",
+        "buyerJourneyCta",
+        "buyerJourneyResourceUrl",
+        "buyerJourneyResourceLabel",
+        "finalCtaHeadline",
+        "finalCtaDescription",
+        "finalCtaButton",
+        "finalCtaSubtext",
+        "whatsappNumber",
+        "businessEmail",
+        "instagramUrl",
+        "facebookUrl",
+        "linkedinUrl",
+        "footerDescription",
+        "copyrightText",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized agency administrator record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/Campaign" },
+      "description": "Publicly viewable real estate performance campaign result cards managed by Admin."
+    },
+    "/campaignScreenshots/{screenshotId}": {
+      "schema": { "$ref": "#/entities/CampaignScreenshot" },
+      "description": "Publicly viewable real campaign screenshot galleries managed by Admin."
+    },
+    "/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/Client" },
+      "description": "15 editable real estate brand client slots displayed in the horizontal marquee."
+    },
+    "/portfolioVideos/{videoId}": {
+      "schema": { "$ref": "#/entities/PortfolioVideo" },
+      "description": "Video works showcase items managed by Admin."
+    },
+    "/portfolioCreatives/{creativeId}": {
+      "schema": { "$ref": "#/entities/PortfolioCreative" },
+      "description": "Static creative gallery items managed by Admin."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Publicly viewable client testimonials managed by Admin."
+    },
+    "/mindMapNodes/{nodeId}": {
+      "schema": { "$ref": "#/entities/MindMapNode" },
+      "description": "Editable floating mind map nodes around the central PROPERTY SALE node."
+    },
+    "/teamInfo/{docId}": {
+      "schema": { "$ref": "#/entities/TeamInfo" },
+      "description": "Singleton document storing team photograph, copy, and 6 editable stats."
+    },
+    "/enquiries/{enquiryId}": {
+      "schema": { "$ref": "#/entities/Enquiry" },
+      "description": "PII lead enquiries submitted by public visitors; readable and manageable strictly by Admin."
+    },
+    "/siteSettings/{docId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Singleton document storing editable website copy, CTA labels, Buyer Journey resource URL, and contact details."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized admin registry."
+    }
+  }
+}
