@@ -85,8 +85,10 @@ export const DEFAULT_TEAM_INFO: TeamInfo = {
   ],
 };
 
+export const MAX_CLIENT_SLOTS = 12;
+
 export const DEFAULT_CLIENT_SLOTS: ClientSlot[] = Array.from(
-  { length: 15 },
+  { length: MAX_CLIENT_SLOTS },
   (_, i) => ({
     id: `slot-${i + 1}`,
     slotNumber: i + 1,

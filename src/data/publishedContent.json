@@ -251,36 +251,6 @@
       "city": "",
       "orderIndex": 11,
       "clientName": ""
-    },
-    {
-      "id": "slot-13",
-      "websiteUrl": "",
-      "slotNumber": 13,
-      "logoUrl": "/uploads/1796576751581-c408635e-a838-4122-9c17-fddaea3cfff6.png",
-      "visible": true,
-      "clientName": "",
-      "orderIndex": 12,
-      "city": ""
-    },
-    {
-      "id": "slot-14",
-      "slotNumber": 14,
-      "websiteUrl": "",
-      "city": "",
-      "orderIndex": 13,
-      "clientName": "",
-      "logoUrl": "/uploads/1796577575687-470e8ae3-d4aa-415e-9ef8-c0843da2f546.png",
-      "visible": true
-    },
-    {
-      "id": "slot-15",
-      "slotNumber": 15,
-      "websiteUrl": "",
-      "orderIndex": 14,
-      "clientName": "",
-      "visible": true,
-      "logoUrl": "/uploads/1796577670417-4b13fc3d-d356-42ea-816b-d261521d3dab.png",
-      "city": ""
     }
   ],
   "portfolioVideos": [

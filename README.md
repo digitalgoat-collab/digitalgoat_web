@@ -51,12 +51,19 @@ No secret environment variables are required for static Vercel deployment. Optio
 
 All uploaded images and videos referenced by Firestore live under `/uploads/<filename>`. For GitHub and Vercel deployments, place your original uploaded media files inside `public/uploads/` with their exact filenames before committing and deploying.
 
-### Required Media Files Checklist
+### Required Media Files Checklist (36 Total Media Files)
+
+- **12** Client Logos (PNG)
+- **5** Video Reels (MP4)
+- **5** Video Thumbnails (PNG)
+- **8** Static Ad Creatives (PNG)
+- **5** Testimonial Photos (PNG)
+- **1** Team Photo (PNG)
 
 #### Meet Our Team (1 image)
 - `public/uploads/1796629222368-67c553b3-7066-4a0f-bccb-90bf7d5f1090.png` — Team photo
 
-#### Our Clients Logos (15 images)
+#### Our Clients Logos (12 images)
 - `public/uploads/1796574416932-840bbbea-1f8b-4102-b3f2-6d2cf7e0f328.png` (Slot 1)
 - `public/uploads/1796573585969-f1f1492f-fc39-4b84-bfb3-29773d1ff2a7.png` (Slot 2)
 - `public/uploads/1796573817602-9b942ebc-8d7c-4c74-9eb2-f4480f4b0216.png` (Slot 3)
@@ -69,9 +76,6 @@ All uploaded images and videos referenced by Firestore live under `/uploads/<fil
 - `public/uploads/1796575798478-1df8d37b-e60d-4ff3-b471-9a41e6796f9d.png` (Slot 10)
 - `public/uploads/1796576547267-3281dced-47b0-4340-8bac-5e6c882c018d.png` (Slot 11)
 - `public/uploads/1796576696966-1cea6ae0-b847-4f30-b777-2f4072554b01.png` (Slot 12)
-- `public/uploads/1796576751581-c408635e-a838-4122-9c17-fddaea3cfff6.png` (Slot 13)
-- `public/uploads/1796577575687-470e8ae3-d4aa-415e-9ef8-c0843da2f546.png` (Slot 14)
-- `public/uploads/1796577670417-4b13fc3d-d356-42ea-816b-d261521d3dab.png` (Slot 15)
 
 #### Our Creative Works — Image Creatives (8 images)
 - `public/uploads/1796579243773-0e494651-4145-4f92-81c0-2f4df053012a.png` — CM Promotors (`Vaagai Garden`, Chennimalai)

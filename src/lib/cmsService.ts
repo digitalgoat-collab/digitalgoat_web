@@ -21,6 +21,7 @@ import {
   DEFAULT_CLIENT_SLOTS,
   DEFAULT_SITE_SETTINGS,
   DEFAULT_TEAM_INFO,
+  MAX_CLIENT_SLOTS,
   OFFICIAL_WHATSAPP_NUMBER,
 } from './defaults';
 import { db } from './firebase';
@@ -42,7 +43,7 @@ function mergeClientSlots(saved: ClientSlot[]): ClientSlot[] {
     bySlot.set(slot.slotNumber, { ...slot });
   }
   for (const item of saved) {
-    if (item.slotNumber >= 1 && item.slotNumber <= 15) {
+    if (item.slotNumber >= 1 && item.slotNumber <= MAX_CLIENT_SLOTS) {
       bySlot.set(item.slotNumber, {
         ...item,
         visible: item.visible !== false,
@@ -154,6 +155,7 @@ export function subscribeClients(onData: (items: ClientSlot[]) => void) {
   const q = query(
     collection(db, 'clients'),
     where('slotNumber', '>=', 1),
+    where('slotNumber', '<=', MAX_CLIENT_SLOTS),
     orderBy('slotNumber', 'asc'),
   );
   return onSnapshot(
