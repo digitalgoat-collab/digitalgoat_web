@@ -24,7 +24,7 @@ function CampaignResultCard({ campaign, index }: CampaignResultCardProps) {
         delay: Math.min(index * 0.05, 0.25),
         ease: [0.16, 1, 0.3, 1],
       }}
-      className="group relative rounded-2xl border border-[#64172D] bg-[#16050B]/75 backdrop-blur-md overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-[#C43D63]/70 hover:shadow-[0_24px_48px_-20px_rgba(128,15,50,0.58)]"
+      className="group relative rounded-2xl border border-[#64172D] bg-[#16050B]/92 sm:bg-[#16050B]/75 sm:backdrop-blur-md overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-[#C43D63]/70 hover:shadow-[0_24px_48px_-20px_rgba(128,15,50,0.58)]"
     >
       {/* Subtle top rose highlight line on hover */}
       <div
@@ -143,23 +143,23 @@ export function ResultsSection({
     <section
       id="results"
       aria-labelledby="selected-campaigns-heading"
-      className="relative py-20 sm:py-28 lg:py-32 burgundy-section-velvet text-[#F7E8D5] border-t border-b border-[#64172D] overflow-x-clip"
+      className="relative py-20 sm:py-28 lg:py-32 burgundy-section-velvet text-[#F7E8D5] border-t border-b border-[#64172D] overflow-x-clip cv-auto"
     >
       {/* Subtle Ambient Burgundy Glows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/4 w-[460px] h-[340px] rounded-full blur-[130px] opacity-35"
+        className="pointer-events-none absolute -top-24 left-1/4 w-[520px] h-[380px] rounded-full opacity-40"
         style={{
           background:
-            'radial-gradient(circle, rgba(128, 15, 50, 0.72) 0%, rgba(58, 11, 28, 0.35) 55%, transparent 100%)',
+            'radial-gradient(ellipse at center, rgba(128, 15, 50, 0.56) 0%, rgba(58, 11, 28, 0.24) 48%, transparent 74%)',
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-0 w-[420px] h-[320px] rounded-full blur-[140px] opacity-25"
+        className="pointer-events-none hidden sm:block absolute bottom-0 right-0 w-[480px] h-[360px] rounded-full opacity-35"
         style={{
           background:
-            'radial-gradient(circle, rgba(196, 61, 99, 0.42) 0%, transparent 72%)',
+            'radial-gradient(ellipse at center, rgba(196, 61, 99, 0.34) 0%, transparent 72%)',
         }}
       />
 

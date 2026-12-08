@@ -2,7 +2,9 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Expand, Play } from 'lucide-react';
 import { motion } from 'motion/react';
 import { sanitizeUrl } from '../lib/defaults';
+import { useInViewport } from '../lib/useMediaQuery';
 import type { PortfolioCreative, PortfolioVideo } from '../types/cms';
+import { OptimizedImage } from './OptimizedImage';
 
 interface PortfolioSectionProps {
   videos: PortfolioVideo[];
@@ -68,6 +70,9 @@ export function PortfolioSection({
     }));
   }, [validVideos]);
 
+  const videoStageRef = useRef<HTMLDivElement | null>(null);
+  const videoStageInView = useInViewport(videoStageRef, '100px 0px');
+
   const [videoIdx, setVideoIdx] = useState(0);
   const [videoPaused, setVideoPaused] = useState(false);
   const videoTouchStartX = useRef<number | null>(null);
@@ -110,7 +115,7 @@ export function PortfolioSection({
   }, [validCreatives.length]);
 
   useEffect(() => {
-    if (videoPaused || ringVideos.length <= 1) return;
+    if (videoPaused || !videoStageInView || ringVideos.length <= 1) return;
     if (
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -119,7 +124,7 @@ export function PortfolioSection({
     }
     const timer = window.setInterval(nextVideo, 2800);
     return () => window.clearInterval(timer);
-  }, [videoPaused, ringVideos.length, nextVideo]);
+  }, [videoPaused, videoStageInView, ringVideos.length, nextVideo]);
 
   if (validVideos.length === 0 && validCreatives.length === 0) {
     return null;
@@ -136,7 +141,7 @@ export function PortfolioSection({
   return (
     <section
       id="works"
-      className="relative py-20 sm:py-28 burgundy-section-velvet border-t border-[#64172D] overflow-hidden"
+      className="relative py-20 sm:py-28 burgundy-section-velvet border-t border-[#64172D] overflow-hidden cv-auto"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
@@ -200,6 +205,7 @@ export function PortfolioSection({
 
             {/* 3D Perspective Stage */}
             <div
+              ref={videoStageRef}
               className="relative mt-8 sm:mt-10 h-[440px] sm:h-[520px] md:h-[560px] flex items-center justify-center select-none overflow-hidden"
               style={{ perspective: '1300px' }}
               onMouseEnter={() => setVideoPaused(true)}
@@ -221,10 +227,10 @@ export function PortfolioSection({
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 sm:w-80 h-80 sm:h-96 rounded-full blur-[110px] opacity-35 sm:opacity-55"
+                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 sm:w-[420px] h-96 sm:h-[460px] rounded-full opacity-40 sm:opacity-60"
                 style={{
                   background:
-                    'radial-gradient(circle, rgba(196,61,99,0.34) 0%, rgba(128,15,50,0.48) 48%, transparent 78%)',
+                    'radial-gradient(ellipse at center, rgba(196,61,99,0.28) 0%, rgba(128,15,50,0.34) 40%, transparent 72%)',
                 }}
               />
 
@@ -313,11 +319,10 @@ export function PortfolioSection({
                         className="group relative w-full h-full bg-[#16050B] block text-left cursor-pointer"
                       >
                         {thumb && !brokenImages[thumb] ? (
-                          <img
+                          <OptimizedImage
                             src={thumb}
                             alt={`${vid.clientName} — ${vid.projectName} vertical reel`}
-                            referrerPolicy="no-referrer"
-                            loading="lazy"
+                            sizes="(max-width: 640px) 228px, 286px"
                             onError={() => markBrokenImage(thumb)}
                             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                           />
@@ -459,10 +464,10 @@ export function PortfolioSection({
             >
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[480px] h-[320px] rounded-full blur-[120px] opacity-30 sm:opacity-45"
+                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] h-[380px] rounded-full opacity-35 sm:opacity-50"
                 style={{
                   background:
-                    'radial-gradient(circle, rgba(196,61,99,0.28) 0%, rgba(128,15,50,0.45) 55%, transparent 80%)',
+                    'radial-gradient(ellipse at center, rgba(196,61,99,0.22) 0%, rgba(128,15,50,0.32) 45%, transparent 74%)',
                 }}
               />
 
@@ -545,11 +550,10 @@ export function PortfolioSection({
                         }
                         className="group relative w-full h-full block text-left cursor-pointer"
                       >
-                        <img
+                        <OptimizedImage
                           src={imgUrl}
                           alt={`${creative.clientName} — ${creative.projectName} ${creative.category}`}
-                          referrerPolicy="no-referrer"
-                          loading="lazy"
+                          sizes="(max-width: 640px) 250px, 360px"
                           onError={() => markBrokenImage(imgUrl)}
                           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                         />

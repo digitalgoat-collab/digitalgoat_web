@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import { motion } from 'motion/react';
 import { sanitizeUrl } from '../lib/defaults';
 import type { TeamInfo } from '../types/cms';
+import { OptimizedImage } from './OptimizedImage';
 
 interface TeamSectionProps {
   teamInfo: TeamInfo;
@@ -25,7 +26,7 @@ export function TeamSection({
   return (
     <section
       id="team"
-      className="relative py-20 sm:py-28 burgundy-section-velvet border-t border-[#64172D]"
+      className="relative py-20 sm:py-28 burgundy-section-velvet border-t border-[#64172D] cv-auto"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
@@ -40,11 +41,10 @@ export function TeamSection({
             >
               <div className="burgundy-card-elevated rounded-2xl p-2.5 sm:p-3 h-full flex flex-col">
                 <div className="group relative aspect-[4/3] lg:aspect-auto lg:flex-1 rounded-xl overflow-hidden bg-[#16050B] min-h-[280px] sm:min-h-[360px]">
-                  <img
+                  <OptimizedImage
                     src={safePhoto}
                     alt="THE DIGITAL GOAT performance marketing team in Tamil Nadu"
-                    referrerPolicy="no-referrer"
-                    loading="lazy"
+                    sizes="(max-width: 1024px) 92vw, 460px"
                     onError={() => setPhotoError(true)}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />

@@ -1,43 +1,19 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
 import { ArrowRight, MessageCircle } from 'lucide-react';
-import { BuyerJourneySection } from './components/BuyerJourneySection';
-import { ClientsSection } from './components/ClientsSection';
-import { ComparisonAndLockedCtaSection } from './components/ComparisonAndLockedCtaSection';
-import {
-  EnquiryModals,
-  type ActiveModalType,
-} from './components/EnquiryModals';
+import type { ActiveModalType } from './components/EnquiryModals';
 import { ErrorBoundary } from './components/ErrorBoundary';
-import { FinalCtaAndFooter } from './components/FinalCtaAndFooter';
 import { HeroSection } from './components/HeroSection';
-import { HowWeWorkSection } from './components/HowWeWorkSection';
-import {
-  ImageLightbox,
-  VideoPlayerModal,
-  type LightboxImage,
-} from './components/MediaLightboxes';
+import type { LightboxImage } from './components/MediaLightboxes';
 import { Navbar } from './components/Navbar';
-import { PortfolioSection } from './components/PortfolioSection';
-import { ResultsSection } from './components/ResultsSection';
-import { TeamSection } from './components/TeamSection';
-import { TestimonialsSection } from './components/TestimonialsSection';
-import {
-  fetchPublicCms,
-  getInitialPublishedContent,
-  subscribeCampaigns,
-  subscribeClients,
-  subscribeMindMapNodes,
-  subscribePortfolioCreatives,
-  subscribePortfolioVideos,
-  subscribeSiteSettings,
-  subscribeTeamInfo,
-  subscribeTestimonials,
-} from './lib/cmsService';
 import {
   buildWhatsAppUrl,
   DEFAULT_MIND_MAP_NODES,
   sanitizeUrl,
 } from './lib/defaults';
+import {
+  fetchPublicCms,
+  getInitialPublishedContent,
+} from './lib/publishedContent';
 import type {
   Campaign,
   ClientSlot,
@@ -49,10 +25,83 @@ import type {
   Testimonial,
 } from './types/cms';
 
+// Code-split below-the-fold sections so initial mobile render only downloads Navbar + Hero
+const MotionShell = lazy(() =>
+  import('./components/MotionShell').then((m) => ({
+    default: m.MotionShell,
+  })),
+);
+const ResultsSection = lazy(() =>
+  import('./components/ResultsSection').then((m) => ({
+    default: m.ResultsSection,
+  })),
+);
+const ClientsSection = lazy(() =>
+  import('./components/ClientsSection').then((m) => ({
+    default: m.ClientsSection,
+  })),
+);
+const PortfolioSection = lazy(() =>
+  import('./components/PortfolioSection').then((m) => ({
+    default: m.PortfolioSection,
+  })),
+);
+const HowWeWorkSection = lazy(() =>
+  import('./components/HowWeWorkSection').then((m) => ({
+    default: m.HowWeWorkSection,
+  })),
+);
+const ComparisonAndLockedCtaSection = lazy(() =>
+  import('./components/ComparisonAndLockedCtaSection').then((m) => ({
+    default: m.ComparisonAndLockedCtaSection,
+  })),
+);
+const TestimonialsSection = lazy(() =>
+  import('./components/TestimonialsSection').then((m) => ({
+    default: m.TestimonialsSection,
+  })),
+);
+const TeamSection = lazy(() =>
+  import('./components/TeamSection').then((m) => ({
+    default: m.TeamSection,
+  })),
+);
+const BuyerJourneySection = lazy(() =>
+  import('./components/BuyerJourneySection').then((m) => ({
+    default: m.BuyerJourneySection,
+  })),
+);
+const FinalCtaAndFooter = lazy(() =>
+  import('./components/FinalCtaAndFooter').then((m) => ({
+    default: m.FinalCtaAndFooter,
+  })),
+);
+
+// Interactive modals & lightboxes are loaded strictly on user interaction
+const EnquiryModals = lazy(() =>
+  import('./components/EnquiryModals').then((m) => ({
+    default: m.EnquiryModals,
+  })),
+);
+const ImageLightbox = lazy(() =>
+  import('./components/MediaLightboxes').then((m) => ({
+    default: m.ImageLightbox,
+  })),
+);
+const VideoPlayerModal = lazy(() =>
+  import('./components/MediaLightboxes').then((m) => ({
+    default: m.VideoPlayerModal,
+  })),
+);
+
+function SectionPlaceholder({ height = 'min-h-[320px]' }: { height?: string }) {
+  return <div aria-hidden="true" className={height} />;
+}
+
 function DigitalGoatApp() {
   const initialContent = useMemo(() => getInitialPublishedContent(), []);
 
-  // Public published content hydrated from bundled snapshot + live Firestore read subscriptions
+  // Instant hydration from bundled publishedContent.json; live Firestore sync attaches on idle
   const [campaigns, setCampaigns] = useState<Campaign[]>(
     initialContent.campaigns,
   );
@@ -80,54 +129,95 @@ function DigitalGoatApp() {
 
   useEffect(() => {
     let active = true;
-    const syncFromServer = async () => {
+    const unsubs: Array<() => void> = [];
+
+    const startBackgroundSync = async () => {
       try {
         const snap = await fetchPublicCms();
-        if (!active || !snap) return;
-        if (snap.campaigns.length > 0) setCampaigns(snap.campaigns);
-        if (snap.clients.some((c) => c.clientName || c.logoUrl)) {
-          setClients(snap.clients);
+        if (active && snap) {
+          if (snap.campaigns.length > 0) setCampaigns(snap.campaigns);
+          if (snap.clients.some((c) => c.clientName || c.logoUrl)) {
+            setClients(snap.clients);
+          }
+          if (snap.portfolioVideos.length > 0) setVideos(snap.portfolioVideos);
+          if (snap.portfolioCreatives.length > 0) {
+            setCreatives(snap.portfolioCreatives);
+          }
+          if (snap.testimonials.length > 0) setTestimonials(snap.testimonials);
+          if (snap.mindMapNodes.length > 0) setMindMapNodes(snap.mindMapNodes);
+          if (snap.teamInfo) setTeamInfo(snap.teamInfo);
+          if (snap.siteSettings) setSettings(snap.siteSettings);
         }
-        if (snap.portfolioVideos.length > 0) setVideos(snap.portfolioVideos);
-        if (snap.portfolioCreatives.length > 0) {
-          setCreatives(snap.portfolioCreatives);
-        }
-        if (snap.testimonials.length > 0) setTestimonials(snap.testimonials);
-        if (snap.mindMapNodes.length > 0) setMindMapNodes(snap.mindMapNodes);
-        if (snap.teamInfo) setTeamInfo(snap.teamInfo);
-        if (snap.siteSettings) setSettings(snap.siteSettings);
       } catch {
-        // Bundled static snapshot and live Firestore remain active
+        // Bundled static snapshot remains active
+      }
+
+      try {
+        // Dynamically import Firebase Firestore only after initial render is idle
+        const cms = await import('./lib/cmsService');
+        if (!active) return;
+        unsubs.push(
+          cms.subscribeCampaigns((items) => {
+            if (items.length > 0) setCampaigns(items);
+          }),
+          cms.subscribeClients((items) => {
+            if (items.some((c) => c.clientName || c.logoUrl)) setClients(items);
+          }),
+          cms.subscribePortfolioVideos((items) => {
+            if (items.length > 0) setVideos(items);
+          }),
+          cms.subscribePortfolioCreatives((items) => {
+            if (items.length > 0) setCreatives(items);
+          }),
+          cms.subscribeTestimonials((items) => {
+            if (items.length > 0) setTestimonials(items);
+          }),
+          cms.subscribeMindMapNodes((items) => {
+            if (items.length > 0) setMindMapNodes(items);
+          }),
+          cms.subscribeTeamInfo(setTeamInfo),
+          cms.subscribeSiteSettings(setSettings),
+        );
+      } catch {
+        // Static published snapshot remains active
       }
     };
 
-    void syncFromServer();
+    let idleHandle: number | null = null;
+    let timerHandle: ReturnType<typeof setTimeout> | null = null;
 
-    const unsubs = [
-      subscribeCampaigns((items) => {
-        if (items.length > 0) setCampaigns(items);
-      }),
-      subscribeClients((items) => {
-        if (items.some((c) => c.clientName || c.logoUrl)) setClients(items);
-      }),
-      subscribePortfolioVideos((items) => {
-        if (items.length > 0) setVideos(items);
-      }),
-      subscribePortfolioCreatives((items) => {
-        if (items.length > 0) setCreatives(items);
-      }),
-      subscribeTestimonials((items) => {
-        if (items.length > 0) setTestimonials(items);
-      }),
-      subscribeMindMapNodes((items) => {
-        if (items.length > 0) setMindMapNodes(items);
-      }),
-      subscribeTeamInfo(setTeamInfo),
-      subscribeSiteSettings(setSettings),
-    ];
+    const win =
+      typeof window !== 'undefined'
+        ? (window as Window & {
+            requestIdleCallback?: (
+              cb: () => void,
+              opts?: { timeout: number },
+            ) => number;
+            cancelIdleCallback?: (id: number) => void;
+          })
+        : null;
+
+    if (win?.requestIdleCallback) {
+      idleHandle = win.requestIdleCallback(
+        () => {
+          void startBackgroundSync();
+        },
+        { timeout: 2200 },
+      );
+    } else if (win) {
+      timerHandle = setTimeout(() => {
+        void startBackgroundSync();
+      }, 1200);
+    }
 
     return () => {
       active = false;
+      if (idleHandle !== null && win?.cancelIdleCallback) {
+        win.cancelIdleCallback(idleHandle);
+      }
+      if (timerHandle !== null) {
+        clearTimeout(timerHandle);
+      }
       unsubs.forEach((fn) => fn());
     };
   }, []);
@@ -187,59 +277,64 @@ function DigitalGoatApp() {
       />
 
       <main>
-        {/* 01. Hero Section */}
+        {/* 01. Hero Section (Eager for instant mobile LCP) */}
         <HeroSection
           settings={settings}
           onOpenStrategyCall={() => setActiveModal('strategy_call')}
           hasResults={visibleSections.results}
         />
 
-        {/* 02. Our Results (shown only when verified campaigns exist) */}
-        <ResultsSection
-          campaigns={campaigns}
-          onOpenStrategyCall={() => setActiveModal('strategy_call')}
-        />
+        {/* Below-the-fold code-split sections */}
+        <Suspense fallback={<SectionPlaceholder height="min-h-[600px]" />}>
+          <MotionShell>
+            {/* 02. Our Results */}
+            <ResultsSection
+              campaigns={campaigns}
+              onOpenStrategyCall={() => setActiveModal('strategy_call')}
+            />
 
-        {/* 03. Our Clients (shown only when verified client logos exist) */}
-        <ClientsSection clients={clients} />
+            {/* 03. Our Clients */}
+            <ClientsSection clients={clients} />
 
-        {/* 04. Our Creative Works (shown only when verified media exists) */}
-        <PortfolioSection
-          videos={videos}
-          creatives={creatives}
-          onPlayVideo={(vid) => setActiveVideo(vid)}
-          onOpenCreativeLightbox={openLightbox}
-        />
+            {/* 04. Our Creative Works */}
+            <PortfolioSection
+              videos={videos}
+              creatives={creatives}
+              onPlayVideo={(vid) => setActiveVideo(vid)}
+              onOpenCreativeLightbox={openLightbox}
+            />
 
-        {/* 05. How We Work — Growth Framework */}
-        <HowWeWorkSection nodes={mindMapNodes} />
+            {/* 05. How We Work — Growth Framework */}
+            <HowWeWorkSection nodes={mindMapNodes} />
 
-        {/* 06. Buyer Journey Method Comparison & 07. Special Locked CTA */}
-        <ComparisonAndLockedCtaSection
-          onNavigateToMethod={scrollToBuyerJourneyMethod}
-        />
+            {/* 06. Buyer Journey Method Comparison & 07. Special Locked CTA */}
+            <ComparisonAndLockedCtaSection
+              onNavigateToMethod={scrollToBuyerJourneyMethod}
+            />
 
-        {/* 08. Client Testimonials (shown only when verified testimonials exist) */}
-        <TestimonialsSection testimonials={testimonials} />
+            {/* 08. Client Testimonials */}
+            <TestimonialsSection testimonials={testimonials} />
 
-        {/* 09. Meet Our Team */}
-        <TeamSection
-          teamInfo={teamInfo}
-          onTalkWithArunmani={() => setActiveModal('talk_with_arunmani')}
-        />
+            {/* 09. Meet Our Team */}
+            <TeamSection
+              teamInfo={teamInfo}
+              onTalkWithArunmani={() => setActiveModal('talk_with_arunmani')}
+            />
 
-        {/* 10. Exclusive Buyer Journey Method */}
-        <BuyerJourneySection
-          settings={settings}
-          onUnlockMethod={() => setActiveModal('buyer_journey_method')}
-        />
+            {/* 10. Exclusive Buyer Journey Method */}
+            <BuyerJourneySection
+              settings={settings}
+              onUnlockMethod={() => setActiveModal('buyer_journey_method')}
+            />
 
-        {/* 11. Final CTA & 12. Footer */}
-        <FinalCtaAndFooter
-          settings={settings}
-          onOpenStrategyCall={() => setActiveModal('strategy_call')}
-          visibleSections={visibleSections}
-        />
+            {/* 11. Final CTA & 12. Footer */}
+            <FinalCtaAndFooter
+              settings={settings}
+              onOpenStrategyCall={() => setActiveModal('strategy_call')}
+              visibleSections={visibleSections}
+            />
+          </MotionShell>
+        </Suspense>
       </main>
 
       {/* Floating WhatsApp Direct Chat Button */}
@@ -268,23 +363,35 @@ function DigitalGoatApp() {
         </button>
       </div>
 
-      {/* Modals & Lightboxes */}
-      <EnquiryModals
-        activeModal={activeModal}
-        onClose={() => setActiveModal(null)}
-      />
+      {/* Modals & Lightboxes (strictly mounted & fetched on user interaction) */}
+      {activeModal !== null && (
+        <Suspense fallback={null}>
+          <EnquiryModals
+            activeModal={activeModal}
+            onClose={() => setActiveModal(null)}
+          />
+        </Suspense>
+      )}
 
-      <ImageLightbox
-        images={lightboxImages}
-        currentIndex={lightboxIndex}
-        onChangeIndex={setLightboxIndex}
-        onClose={() => setLightboxImages([])}
-      />
+      {lightboxImages.length > 0 && (
+        <Suspense fallback={null}>
+          <ImageLightbox
+            images={lightboxImages}
+            currentIndex={lightboxIndex}
+            onChangeIndex={setLightboxIndex}
+            onClose={() => setLightboxImages([])}
+          />
+        </Suspense>
+      )}
 
-      <VideoPlayerModal
-        video={activeVideo}
-        onClose={() => setActiveVideo(null)}
-      />
+      {activeVideo !== null && (
+        <Suspense fallback={null}>
+          <VideoPlayerModal
+            video={activeVideo}
+            onClose={() => setActiveVideo(null)}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

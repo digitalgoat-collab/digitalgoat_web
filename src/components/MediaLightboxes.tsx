@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { sanitizeUrl } from '../lib/defaults';
 import type { PortfolioVideo } from '../types/cms';
+import { getOptimizedImageUrl, OptimizedImage } from './OptimizedImage';
 
 export interface LightboxImage {
   url: string;
@@ -93,11 +94,13 @@ export function ImageLightbox({
           </button>
         )}
 
-        <img
+        <OptimizedImage
           src={sanitizeUrl(active.url)}
           alt={active.title}
-          referrerPolicy="no-referrer"
-          className="max-h-[78vh] max-w-full rounded-2xl border border-[#64172D] object-contain shadow-2xl"
+          sizes="95vw"
+          priority
+          preferLargestVariant
+          className="max-h-[78vh] max-w-full w-auto h-auto rounded-2xl border border-[#64172D] object-contain shadow-2xl"
         />
 
         {images.length > 1 && (
@@ -138,6 +141,9 @@ export function VideoPlayerModal({ video, onClose }: VideoPlayerModalProps) {
 
   if (!video || !safeVideoUrl) return null;
   const safeThumb = sanitizeUrl(video.thumbnailUrl);
+  const optimizedPoster = safeThumb
+    ? getOptimizedImageUrl(safeThumb, false)
+    : undefined;
 
   return (
     <div
@@ -172,9 +178,10 @@ export function VideoPlayerModal({ video, onClose }: VideoPlayerModalProps) {
         <div className="bg-[#16050B] max-h-[72vh] aspect-[9/16] mx-auto w-full flex items-center justify-center">
           <video
             src={safeVideoUrl}
-            poster={safeThumb || undefined}
+            poster={optimizedPoster}
             controls
             playsInline
+            preload="metadata"
             autoPlay
             className="w-full h-full object-contain"
           />

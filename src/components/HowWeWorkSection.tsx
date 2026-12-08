@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { DEFAULT_MIND_MAP_NODES } from '../lib/defaults';
+import { useMediaQuery } from '../lib/useMediaQuery';
 import type { MindMapNode } from '../types/cms';
 
 interface HowWeWorkSectionProps {
@@ -93,6 +94,7 @@ function buildCurvedPath(
 }
 
 export function HowWeWorkSection({ nodes }: HowWeWorkSectionProps) {
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
   const activeNodes = nodes.length > 0 ? nodes : DEFAULT_MIND_MAP_NODES;
   const [selectedId, setSelectedId] = useState<string>(
     activeNodes[0]?.id || 'mm-01',
@@ -101,8 +103,8 @@ export function HowWeWorkSection({ nodes }: HowWeWorkSectionProps) {
   const desktopButtonRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const positioned = useMemo(
-    () => computeNodePositions(activeNodes),
-    [activeNodes],
+    () => (isDesktop ? computeNodePositions(activeNodes) : []),
+    [activeNodes, isDesktop],
   );
 
   const focusedId = hoveredId || selectedId;
@@ -153,15 +155,15 @@ export function HowWeWorkSection({ nodes }: HowWeWorkSectionProps) {
     <section
       id="process"
       aria-labelledby="how-we-work-heading"
-      className="relative py-20 sm:py-28 burgundy-section-deep border-t border-[#64172D] overflow-x-clip"
+      className="relative py-20 sm:py-28 burgundy-section-deep border-t border-[#64172D] overflow-x-clip cv-auto"
     >
       {/* Subtle Ambient Burgundy Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[78vw] max-w-4xl h-[500px] rounded-full blur-[145px] opacity-30 sm:opacity-45"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-4xl h-[540px] rounded-full opacity-35 sm:opacity-55"
         style={{
           background:
-            'radial-gradient(circle, rgba(128,15,50,0.62) 0%, rgba(58,11,28,0.34) 52%, transparent 78%)',
+            'radial-gradient(ellipse at center, rgba(128,15,50,0.48) 0%, rgba(58,11,28,0.22) 48%, transparent 74%)',
         }}
       />
 
@@ -198,10 +200,11 @@ export function HowWeWorkSection({ nodes }: HowWeWorkSectionProps) {
           </p>
         </motion.div>
 
-        {/* ============================================================
-            DESKTOP INTERACTIVE RADIAL ECOSYSTEM (lg+)
-           ============================================================ */}
-        <div className="hidden lg:block mt-12">
+        {isDesktop ? (
+          /* ============================================================
+              DESKTOP INTERACTIVE RADIAL ECOSYSTEM (lg+)
+             ============================================================ */
+          <div className="mt-12">
           <div
             role="region"
             aria-label="12 integrated growth processes connected to Qualified Site Visits"
@@ -492,10 +495,11 @@ export function HowWeWorkSection({ nodes }: HowWeWorkSectionProps) {
           )}
         </div>
 
-        {/* ============================================================
-            MOBILE & TABLET VERTICAL NUMBERED PROCESS (< lg)
-           ============================================================ */}
-        <div className="lg:hidden mt-10">
+        ) : (
+          /* ============================================================
+              MOBILE & TABLET VERTICAL NUMBERED PROCESS (< lg)
+             ============================================================ */
+          <div className="mt-10">
           {/* Top Central QUALIFIED SITE VISITS Objective Hub */}
           <div className="flex flex-col items-center">
             <div className="relative w-52 h-52 rounded-full flex items-center justify-center">
@@ -613,6 +617,7 @@ export function HowWeWorkSection({ nodes }: HowWeWorkSectionProps) {
             })}
           </ol>
         </div>
+        )}
       </div>
     </section>
   );

@@ -1,6 +1,5 @@
 import React from 'react';
 import { ArrowDownRight, ArrowRight } from 'lucide-react';
-import { motion } from 'motion/react';
 import type { SiteSettings } from '../types/cms';
 
 interface HeroSectionProps {
@@ -43,21 +42,21 @@ export function HeroSection({
         className="pointer-events-none absolute inset-0 hero-dot-overlay opacity-75 sm:opacity-100"
       />
 
-      {/* Soft Ambient Burgundy & Rose Glow Effects */}
+      {/* Soft Ambient Burgundy & Rose Glow Effects (naturally feathered radial gradients, zero GPU blur filter) */}
       <div
         aria-hidden="true"
-        className="animate-glow-drift pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[92vw] max-w-5xl h-[460px] rounded-full blur-[140px] opacity-40 sm:opacity-65"
+        className="animate-glow-drift pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[110vw] max-w-6xl h-[560px] rounded-full opacity-55 sm:opacity-80"
         style={{
           background:
-            'radial-gradient(circle, rgba(128,15,50,0.68) 0%, rgba(58,11,28,0.34) 54%, transparent 80%)',
+            'radial-gradient(ellipse at center, rgba(128,15,50,0.52) 0%, rgba(58,11,28,0.28) 42%, transparent 72%)',
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden sm:block absolute bottom-6 right-[8%] w-[420px] h-[300px] rounded-full blur-[130px] opacity-28"
+        className="pointer-events-none hidden sm:block absolute bottom-0 right-[4%] w-[540px] h-[380px] rounded-full opacity-45"
         style={{
           background:
-            'radial-gradient(circle, rgba(196,61,99,0.45) 0%, rgba(128,15,50,0.22) 55%, transparent 80%)',
+            'radial-gradient(ellipse at center, rgba(196,61,99,0.34) 0%, rgba(128,15,50,0.16) 45%, transparent 72%)',
         }}
       />
 
@@ -80,13 +79,6 @@ export function HeroSection({
             <stop offset="50%" stopColor="#800F32" stopOpacity="0.52" />
             <stop offset="100%" stopColor="#C43D63" stopOpacity="0" />
           </linearGradient>
-          <filter id="hero-arc-glow" x="-15%" y="-15%" width="130%" height="130%">
-            <feGaussianBlur stdDeviation="3" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
         </defs>
 
         {/* Large framing curved orbits staying cleanly clear of central typography */}
@@ -95,16 +87,14 @@ export function HeroSection({
           cy="760"
           r="430"
           stroke="url(#hero-arc-primary)"
-          strokeWidth="1.2"
-          filter="url(#hero-arc-glow)"
+          strokeWidth="1.4"
         />
         <circle
           cx="1290"
           cy="170"
           r="390"
           stroke="url(#hero-arc-primary)"
-          strokeWidth="1.15"
-          filter="url(#hero-arc-glow)"
+          strokeWidth="1.35"
         />
         <path
           d="M -120 690 C 260 540, 560 880, 980 730 C 1220 645, 1360 540, 1560 440"
@@ -119,12 +109,7 @@ export function HeroSection({
       </svg>
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col items-start lg:items-center lg:text-center"
-        >
+        <div className="flex flex-col items-start lg:items-center lg:text-center">
           <p className="font-mono text-[11px] sm:text-xs font-medium text-[#C43D63] tracking-[0.18em] uppercase">
             Tamil Nadu Real Estate Performance Marketing Agency
           </p>
@@ -138,7 +123,7 @@ export function HeroSection({
 
           {/* Refined Selective Glass Tagline */}
           <div className="mt-6 sm:mt-8 w-full sm:w-auto">
-            <div className="inline-flex items-center gap-3 rounded-2xl border border-[#C43D63]/35 bg-[#3A0B1C]/55 backdrop-blur-md px-4 py-3 sm:px-6 sm:py-3.5 shadow-[0_14px_34px_-16px_rgba(128,15,50,0.6)]">
+            <div className="inline-flex items-center gap-3 rounded-2xl border border-[#C43D63]/35 bg-[#3A0B1C]/70 sm:bg-[#3A0B1C]/55 sm:backdrop-blur-md px-4 py-3 sm:px-6 sm:py-3.5 shadow-[0_14px_34px_-16px_rgba(128,15,50,0.6)]">
               <span
                 aria-hidden="true"
                 className="h-[1.5px] w-6 sm:w-8 rounded-full bg-[#C43D63] shrink-0"
@@ -178,7 +163,7 @@ export function HeroSection({
           <p className="mt-5 text-xs sm:text-sm text-[#D8C3C6]/80 leading-relaxed max-w-xl">
             {settings.heroBelowCta}
           </p>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

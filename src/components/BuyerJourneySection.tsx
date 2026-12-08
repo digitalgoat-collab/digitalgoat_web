@@ -42,14 +42,14 @@ export function BuyerJourneySection({
   return (
     <section
       id="buyer-journey-method"
-      className="relative py-20 sm:py-28 burgundy-section-deep border-t border-[#64172D] overflow-hidden"
+      className="relative py-20 sm:py-28 burgundy-section-deep border-t border-[#64172D] overflow-hidden cv-auto"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85vw] max-w-3xl h-[360px] rounded-full blur-[130px] opacity-30 sm:opacity-40"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[92vw] max-w-4xl h-[420px] rounded-full opacity-35 sm:opacity-45"
         style={{
           background:
-            'radial-gradient(circle, rgba(196,61,99,0.28) 0%, rgba(128,15,50,0.42) 55%, transparent 78%)',
+            'radial-gradient(ellipse at center, rgba(196,61,99,0.22) 0%, rgba(128,15,50,0.32) 48%, transparent 74%)',
         }}
       />
 

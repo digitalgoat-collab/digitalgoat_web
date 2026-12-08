@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { sanitizeUrl } from '../lib/defaults';
 import type { Testimonial } from '../types/cms';
+import { OptimizedImage } from './OptimizedImage';
 
 interface TestimonialsSectionProps {
   testimonials: Testimonial[];
@@ -61,15 +62,15 @@ export function TestimonialsSection({
   return (
     <section
       id="testimonials"
-      className="relative py-20 sm:py-28 burgundy-section-deep border-t border-[#64172D] overflow-hidden"
+      className="relative py-20 sm:py-28 burgundy-section-deep border-t border-[#64172D] overflow-hidden cv-auto"
     >
-      {/* Subtle Ambient Burgundy Glow */}
+      {/* Subtle Ambient Burgundy Glow (pure radial gradient, zero GPU blur pass) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[85vw] max-w-4xl h-[380px] rounded-full blur-[140px] opacity-30 sm:opacity-45"
+        className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-4xl h-[420px] rounded-full opacity-35 sm:opacity-50"
         style={{
           background:
-            'radial-gradient(circle, rgba(128,15,50,0.6) 0%, rgba(58,11,28,0.28) 55%, transparent 80%)',
+            'radial-gradient(ellipse at center, rgba(128,15,50,0.48) 0%, rgba(58,11,28,0.2) 48%, transparent 74%)',
         }}
       />
 
@@ -175,11 +176,10 @@ export function TestimonialsSection({
                 {/* Client Profile Photo */}
                 <div className="mt-8 sm:mt-10">
                   {activePhotoUrl && !brokenPhotos[activePhotoUrl] ? (
-                    <img
+                    <OptimizedImage
                       src={activePhotoUrl}
                       alt={`${active.clientName} profile photo`}
-                      referrerPolicy="no-referrer"
-                      loading="lazy"
+                      sizes="80px"
                       onError={() => markBrokenPhoto(activePhotoUrl)}
                       className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover border-2 border-[#C43D63]/75 shadow-[0_0_28px_rgba(196,61,99,0.28)]"
                     />

@@ -104,22 +104,39 @@ export function Navbar({ onOpenStrategyCall, visibleSections }: NavbarProps) {
   ]);
 
   useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      typeof IntersectionObserver === 'undefined' ||
+      !window.matchMedia('(min-width: 768px)').matches
+    ) {
+      return;
+    }
+
     const ids = desktopNavLinks.map((l) => l.id);
-    const updateActive = () => {
-      const scrollY = window.scrollY + 180;
-      let current = '';
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 },
+    );
+
+    const observeTargets = () => {
       for (const id of ids) {
         const el = document.getElementById(id);
-        if (el && el.offsetTop <= scrollY) {
-          current = id;
-        }
+        if (el) observer.observe(el);
       }
-      setActiveSection(current);
     };
 
-    updateActive();
-    window.addEventListener('scroll', updateActive, { passive: true });
-    return () => window.removeEventListener('scroll', updateActive);
+    observeTargets();
+    const retryTimer = window.setTimeout(observeTargets, 1200);
+    return () => {
+      window.clearTimeout(retryTimer);
+      observer.disconnect();
+    };
   }, [desktopNavLinks]);
 
   return (

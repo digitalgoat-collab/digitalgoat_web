@@ -33,14 +33,14 @@ export function ComparisonAndLockedCtaSection({
   return (
     <section
       id="comparison"
-      className="relative py-20 sm:py-28 burgundy-section-velvet border-t border-[#64172D] overflow-hidden"
+      className="relative py-20 sm:py-28 burgundy-section-velvet border-t border-[#64172D] overflow-hidden cv-auto"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-24 right-0 w-[45vw] max-w-xl h-[420px] rounded-full blur-[140px] opacity-25 sm:opacity-35"
+        className="pointer-events-none hidden sm:block absolute top-24 right-0 w-[48vw] max-w-xl h-[460px] rounded-full opacity-40"
         style={{
           background:
-            'radial-gradient(circle, rgba(128,15,50,0.65) 0%, rgba(58,11,28,0.28) 55%, transparent 78%)',
+            'radial-gradient(ellipse at center, rgba(128,15,50,0.5) 0%, rgba(58,11,28,0.2) 48%, transparent 74%)',
         }}
       />
 
@@ -131,8 +131,11 @@ export function ComparisonAndLockedCtaSection({
           >
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -right-24 w-64 h-64 rounded-full blur-[95px] opacity-40"
-              style={{ background: '#C43D63' }}
+              className="pointer-events-none absolute -top-28 -right-28 w-80 h-80 rounded-full opacity-45"
+              style={{
+                background:
+                  'radial-gradient(circle, rgba(196,61,99,0.42) 0%, transparent 70%)',
+              }}
             />
 
             <div className="relative z-10">
@@ -209,10 +212,10 @@ export function ComparisonAndLockedCtaSection({
           {/* Ambient Burgundy Halo */}
           <div
             aria-hidden="true"
-            className="animate-pulse-burgundy pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] sm:w-[520px] h-[220px] rounded-full blur-[110px]"
+            className="animate-pulse-burgundy pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[440px] sm:w-[600px] h-[280px] rounded-full"
             style={{
               background:
-                'radial-gradient(circle, rgba(196,61,99,0.28) 0%, rgba(128,15,50,0.48) 55%, transparent 80%)',
+                'radial-gradient(ellipse at center, rgba(196,61,99,0.24) 0%, rgba(128,15,50,0.34) 45%, transparent 74%)',
             }}
           />
 

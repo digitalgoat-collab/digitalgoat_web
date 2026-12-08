@@ -59,14 +59,14 @@ export function FinalCtaAndFooter({
       {/* FINAL CTA */}
       <section
         id="final-cta"
-        className="relative py-20 sm:py-28 burgundy-section-velvet border-t border-[#64172D] overflow-hidden"
+        className="relative py-20 sm:py-28 burgundy-section-velvet border-t border-[#64172D] overflow-hidden cv-auto"
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-72 blur-[120px] opacity-35 sm:opacity-50"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-80 opacity-40 sm:opacity-55"
           style={{
             background:
-              'radial-gradient(ellipse 65% 80% at 50% 100%, rgba(196,61,99,0.45), rgba(128,15,50,0.32) 60%, transparent 82%)',
+              'radial-gradient(ellipse 65% 85% at 50% 100%, rgba(196,61,99,0.36), rgba(128,15,50,0.24) 52%, transparent 78%)',
           }}
         />
 
